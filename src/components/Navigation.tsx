@@ -124,7 +124,7 @@ export const Navigation = () => {
                 transition={{ delay: 0.3 }}
               >
                 <Link
-                  to="/contact"
+                  to="https://wa.me/212661884396?text=Hello%20Dadssi%20!%20I%20would%20like%20to%20talk."
                   onClick={() => setIsOpen(false)}
                   className="inline-block mt-4 px-6 py-3 bg-primary text-primary-foreground rounded-full text-sm font-medium"
                 >
