@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, Tag } from 'lucide-react';
@@ -6,8 +7,19 @@ import { CustomCursor } from '@/components/CustomCursor';
 import { Navigation } from '@/components/Navigation';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { Footer } from '@/components/Footer';
+import { posts } from '@/data/posts';
 
-const categories = ['All', 'Web Dev', 'Design', 'Video', 'Motion', 'Creativity'];
+//const categories = ['All', 'Web Dev', 'Design', 'Video', 'Motion', 'Creativity'];
+
+const categories = [
+  { id: 'all', label: 'All' },
+  { id: 'web', label: 'Web Dev' },
+  { id: 'design', label: 'Design' },
+  { id: 'video', label: 'Video' },
+  { id: 'motion', label: 'Motion' },
+  { id: 'creativity', label: 'Creativity' },
+] as const;
+
 
 const blogPosts = [
   {
@@ -75,14 +87,26 @@ const blogPosts = [
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState('All');
 
-  const filteredPosts = activeCategory === 'All'
-    ? blogPosts
-    : blogPosts.filter(post => post.category === activeCategory);
+  const filteredPosts = activeCategory === 'all'
+    ? posts
+    : posts.filter(p => p.category === activeCategory);
 
-  const featuredPost = blogPosts[0];
+
+  const featuredPost = posts.find(p => p.featured) ?? posts[0];
+
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
+      {/* Helmet */}
+      <Helmet>
+        <title>Creative Blog for Web, Motion & Design | Dadssi Digital</title>
+        <meta
+          name="description"
+          content="Articles, tutorials and insights on web development, motion design, video editing and creative workflows."
+        />
+        <link rel="canonical" href="https://dadssi-digital.com/blog" />
+      </Helmet>
+
       <CustomCursor />
       <AnimatedBackground />
       <Navigation />
@@ -116,19 +140,20 @@ const Blog = () => {
               transition={{ delay: 0.2 }}
               className="flex flex-wrap justify-center gap-3 mb-16"
             >
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                    activeCategory === cat
-                      ? 'bg-primary text-primary-foreground glow-cyan'
-                      : 'bg-card/50 text-muted-foreground hover:text-foreground border border-border/50 hover:border-primary/30'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                  activeCategory === cat.id
+                    ? 'bg-primary text-primary-foreground glow-cyan'
+                    : 'bg-card/50 text-muted-foreground hover:text-foreground border border-border/50 hover:border-primary/30'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+
             </motion.div>
 
             {/* Featured Post */}
@@ -138,11 +163,11 @@ const Blog = () => {
               transition={{ delay: 0.3 }}
               className="mb-16"
             >
-              <Link to={`/blog/${featuredPost.id}`} className="group block">
+              <Link to={`/blog/${featuredPost.slug}`} className="group block">
                 <div className="grid lg:grid-cols-2 gap-8 p-4 rounded-3xl border border-border/50 bg-card/30 backdrop-blur-sm hover:border-primary/30 transition-all duration-500">
                   <div className="relative aspect-video lg:aspect-auto overflow-hidden rounded-2xl">
                     <img
-                      src={featuredPost.image}
+                      src={featuredPost.coverImage}
                       alt={featuredPost.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -155,11 +180,11 @@ const Blog = () => {
                       <span className="px-3 py-1 rounded-full bg-primary/10 text-primary">{featuredPost.category}</span>
                       <span className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
-                        {featuredPost.date}
+                        {featuredPost.publishedAt}
                       </span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-4 h-4" />
-                        {featuredPost.readTime}
+                        {featuredPost.readTimeMinutes} min
                       </span>
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors">
@@ -185,11 +210,11 @@ const Blog = () => {
                   transition={{ delay: 0.1 * (index + 1) }}
                   className="group"
                 >
-                  <Link to={`/blog/${post.id}`}>
+                  <Link to={`/blog/${post.slug}`}>
                     <div className="rounded-2xl border border-border/50 bg-card/30 backdrop-blur-sm hover:border-primary/30 transition-all duration-500 overflow-hidden">
                       <div className="relative aspect-video overflow-hidden">
                         <img
-                          src={post.image}
+                          src={post.coverImage}
                           alt={post.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
@@ -198,8 +223,8 @@ const Blog = () => {
                       <div className="p-6">
                         <div className="flex items-center gap-3 text-xs text-muted-foreground mb-3">
                           <span className="px-2 py-1 rounded-full bg-primary/10 text-primary">{post.category}</span>
-                          <span>{post.date}</span>
-                          <span>{post.readTime}</span>
+                          <span>{post.publishedAt}</span>
+                          <span>{post.readTimeMinutes} min</span>
                         </div>
                         <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
                           {post.title}

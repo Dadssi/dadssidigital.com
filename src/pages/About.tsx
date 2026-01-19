@@ -17,6 +17,7 @@ const timeline = [
   { year: '2024', title: 'Full Stack Web Developer', company: 'Youcode (UM6P)', description: 'Earned a Full Stack Diploma, mastering React, Laravel, and Agile methodologies (Scrum). Specialized in building scalable applications with professional tools like Jira and Git.' },
   { year: '2022', title: 'Motion Designer & Video Editor', company: 'Self Directed', description: 'Self-taught expert in cinematic editing and 3D motion graphics. Mastering Premiere Pro, After Effects, and Blender to create hight-impact visual content.' },
   { year: '2020', title: 'Graphic Designer', company: 'Self-Directed', description: 'Began my creative journey by mastering the Adobe Suite (Photoshop/Illustrator), focusing on brand identity and professional visual communication.' },
+  { year: '2012', title: 'Business Management Specialist', company: 'Professional Training Institute', description: 'Earned a Specialized Technician Diploma in Business Management, developing a solid foundation in administration, strategy, and organizational efficiency.' },
 ];
 
 const stats = [

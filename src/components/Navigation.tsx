@@ -68,12 +68,14 @@ export const Navigation = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <Link
-            to="/contact"
-            className="px-6 py-2.5 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:glow-cyan transition-shadow"
-          >
-            Let's Talk
-          </Link>
+          <a
+    href="https://wa.me/212661884396?text=Hello%20Dadssi%20!%20I%20would%20like%20to%20talk."
+    target="_blank"
+    rel="noopener noreferrer"
+    className="px-6 py-2.5 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:glow-cyan transition-shadow"
+  >
+    Let's Talk
+  </a>
         </motion.div>
 
         {/* Mobile Menu Toggle */}
