@@ -50,7 +50,7 @@ const About = () => {
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl blur-3xl" />
                   <div className="relative overflow-hidden rounded-3xl border border-border/50">
                     <img
-                      src="../public/dadssi-mohamed-abdelhak.png"
+                      src="/dadssi-mohamed-abdelhak.png"
                       alt="Profile"
                       className="w-full h-full object-cover"
                     />
