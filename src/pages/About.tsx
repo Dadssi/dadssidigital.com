@@ -123,7 +123,10 @@ const About = () => {
                 </div>
 
                 <motion.a
-                  href="#"
+                  href="/Dadssi-Resume.pdf"
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-full font-medium hover:glow-cyan transition-shadow"
@@ -131,6 +134,7 @@ const About = () => {
                   <Download className="w-5 h-5" />
                   Download CV
                 </motion.a>
+
               </motion.div>
             </div>
 

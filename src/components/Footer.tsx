@@ -24,10 +24,10 @@ const footerLinks = [
   {
     title: 'Connect',
     links: [
-      { name: 'LinkedIn', path: '#' },
-      { name: 'GitHub', path: '#' },
-      { name: 'Dribbble', path: '#' },
-      { name: 'Twitter', path: '#' },
+      { name: 'LinkedIn', path: 'https://www.linkedin.com/in/dadssi-mohamed-abdelhak-2bb5b01aa?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app' },
+      { name: 'Instagram', path: 'https://www.instagram.com/dadssi.digital?igsh=MTRtbDJheWpkM2x0Mw%3D%3D&utm_source=qr' },
+      { name: 'Tiktok', path: 'https://www.tiktok.com/@dadssi.digital?_r=1&_t=ZS-93F90cuPQ0d' },
+      { name: 'GitHub', path: 'https://github.com/Dadssi' },
     ],
   },
 ];
@@ -76,6 +76,7 @@ export const Footer = () => {
                   <li key={link.name}>
                     <Link
                       to={link.path}
+                      target="_blank"
                       className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 group"
                     >
                       {link.name}
@@ -91,7 +92,7 @@ export const Footer = () => {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-border/50">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} DadssiDigital. All rights reserved.
+            © {new Date().getFullYear()} <span className="text-gradient">DadssiDigital.</span> All rights reserved.
           </p>
         </div>
       </div>

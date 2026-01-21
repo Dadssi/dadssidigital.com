@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import ReactCountryFlag from 'react-country-flag';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -12,9 +14,19 @@ const navLinks = [
   { name: 'Contact', path: '/contact' },
 ];
 
+const WHATSAPP_URL =
+  'https://wa.me/212661884396?text=Hello%20Dadssi%20!%20I%20would%20like%20to%20talk.';
+
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { i18n } = useTranslation();
+
+  const toggleLanguage = () => {
+    i18n.changeLanguage(i18n.language === 'en' ? 'fr' : 'en');
+  };
+
+  const isEnglish = (i18n.language || 'en').startsWith('en');
 
   return (
     <motion.header
@@ -39,16 +51,14 @@ export const Navigation = () => {
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className="relative group"
-            >
-              <span className={`text-sm font-medium transition-colors ${
-                location.pathname === link.path 
-                  ? 'text-primary' 
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}>
+            <Link key={link.path} to={link.path} className="relative group">
+              <span
+                className={`text-sm font-medium transition-colors ${
+                  location.pathname === link.path
+                    ? 'text-primary'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
                 {link.name}
               </span>
               <motion.div
@@ -62,26 +72,50 @@ export const Navigation = () => {
           ))}
         </div>
 
-        {/* CTA Button */}
-        <motion.div
-          className="hidden md:block"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <a
-    href="https://wa.me/212661884396?text=Hello%20Dadssi%20!%20I%20would%20like%20to%20talk."
-    target="_blank"
-    rel="noopener noreferrer"
-    className="px-6 py-2.5 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:glow-cyan transition-shadow"
-  >
-    Let's Talk
-  </a>
-        </motion.div>
+        {/* Right controls (Desktop/Tablet) */}
+        <div className="hidden md:flex items-center gap-3">
+          {/* Language Switch (tablet: flag only, desktop: flag + text) */}
+          <motion.button
+            onClick={toggleLanguage}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full
+                       bg-card/50 border border-border/50 backdrop-blur-sm
+                       hover:border-primary/50 transition-all duration-300"
+            aria-label="Change language"
+            type="button"
+          >
+            <ReactCountryFlag
+            className="rounded-full"
+              svg
+              countryCode={isEnglish ? 'GB' : 'FR'}
+              style={{ width: '1.25em', height: '1.25em' }}
+            />
+            {/* Show EN/FR only on large screens to avoid layout break */}
+            <span className="hidden lg:inline text-sm font-medium text-muted-foreground">
+              {isEnglish ? 'EN' : 'FR'}
+            </span>
+          </motion.button>
+
+          {/* CTA Button */}
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-2.5 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:glow-cyan transition-shadow whitespace-nowrap"
+            >
+              Let's Talk
+            </a>
+          </motion.div>
+        </div>
 
         {/* Mobile Menu Toggle */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => setIsOpen((v) => !v)}
           className="md:hidden text-foreground p-2"
+          aria-label="Toggle menu"
+          type="button"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -98,12 +132,39 @@ export const Navigation = () => {
             className="md:hidden absolute top-full left-6 right-6 mt-2 backdrop-blur-xl bg-background/95 border border-border/50 rounded-2xl p-6"
           >
             <div className="flex flex-col gap-4">
+              {/* Language switch in mobile menu */}
+              <motion.button
+                onClick={toggleLanguage}
+                type="button"
+                className="flex items-center justify-between w-full px-4 py-3 rounded-xl
+                           bg-card/30 border border-border/50 hover:border-primary/40 transition-colors"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.05 }}
+                aria-label="Change language"
+              >
+                <span className="text-sm font-medium text-foreground">
+                  Language
+                </span>
+                <span className="flex items-center gap-2">
+                  <ReactCountryFlag
+                    svg
+                    countryCode={isEnglish ? 'GB' : 'FR'}
+                    style={{ width: '1.25em', height: '1.25em' }}
+                  />
+                  <span className="text-sm font-medium text-muted-foreground">
+                    {isEnglish ? 'EN' : 'FR'}
+                  </span>
+                </span>
+              </motion.button>
+
+              {/* Links */}
               {navLinks.map((link, index) => (
                 <motion.div
                   key={link.path}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  transition={{ delay: 0.08 + index * 0.05 }}
                 >
                   <Link
                     to={link.path}
@@ -118,18 +179,22 @@ export const Navigation = () => {
                   </Link>
                 </motion.div>
               ))}
+
+              {/* Mobile CTA */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 }}
+                transition={{ delay: 0.4 }}
               >
-                <Link
-                  to="https://wa.me/212661884396?text=Hello%20Dadssi%20!%20I%20would%20like%20to%20talk."
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
-                  className="inline-block mt-4 px-6 py-3 bg-primary text-primary-foreground rounded-full text-sm font-medium"
+                  className="inline-flex items-center justify-center w-full mt-2 px-6 py-3 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:glow-cyan transition-shadow"
                 >
                   Let's Talk
-                </Link>
+                </a>
               </motion.div>
             </div>
           </motion.div>

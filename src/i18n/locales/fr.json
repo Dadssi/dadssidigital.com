@@ -1,0 +1,25 @@
+{
+  "nav": {
+    "projects": {
+    "titlePart1": "Projets",
+    "titlePart2": "Sélectionnés"
+    },
+    "blog": "Blog",
+    "contact": "Discutons"
+  },
+  "hero": {
+    "title": "Développeur Créatif & Motion Designer",
+    "subtitle": "Je conçois des expériences digitales qui convertissent, engagent et inspirent."
+  },
+  "projects": {
+    "badge": "Portfolio",
+    "title": "Projets Sélectionnés",
+    "titlePart1": "Projets",
+    "titlePart2": "Sélectionnés",
+    "cta": "Voir Tous Les Projets"
+  },
+  "blog": {
+    "title": "Le Blog",
+    "subtitle": "Articles et idées sur le web, le motion et la création digitale"
+  }
+}

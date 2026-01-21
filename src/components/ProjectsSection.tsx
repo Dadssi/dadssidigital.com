@@ -3,6 +3,8 @@ import { useRef, useState } from 'react';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { categoryColors } from '@/data/projects';
+import { useTranslation } from 'react-i18next'
+
 
 
 
@@ -20,6 +22,8 @@ const ProjectCard = ({
   const isInView = useInView(ref, { once: true, margin: '-50px' });
   const [isHovered, setIsHovered] = useState(false);
   const projectColor = categoryColors[project.category];
+  
+
 
   return (
     <Link to={`/projects/${project.slug}`} className="group">
@@ -134,6 +138,7 @@ const ProjectCard = ({
 export const ProjectsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { t } = useTranslation()
 
   return (
     <section className="relative py-32 px-6" id="projects">
@@ -156,10 +161,15 @@ export const ProjectsSection = () => {
               Portfolio
             </motion.span>
 
+            
             <h2 className="text-4xl md:text-5xl font-bold">
-              Selected{' '}
-              <span className="text-gradient-secondary">Projects</span>
+              {t("projects.titlePart1")}{' '}
+              <span className="text-gradient-secondary">
+                {t("projects.titlePart2")}
+              </span>
             </h2>
+
+
           </div>
 
           <Link

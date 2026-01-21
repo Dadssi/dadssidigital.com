@@ -1,17 +1,24 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { ArrowRight, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { useSearchParams } from "react-router-dom";
+
+
+
 
 const socialLinks = [
-  { name: 'LinkedIn', url: '#', color: 'neon-cyan' },
-  { name: 'GitHub', url: '#', color: 'neon-purple' },
-  { name: 'Dribbble', url: '#', color: 'neon-pink' },
-  { name: 'Twitter', url: '#', color: 'neon-green' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/dadssi-mohamed-abdelhak-2bb5b01aa?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app', color: 'neon-cyan' },
+  { name: 'Instagram', url: 'https://www.instagram.com/dadssi.digital?igsh=MTRtbDJheWpkM2x0Mw%3D%3D&utm_source=qr', color: 'neon-pink' },
+  { name: 'Tiktok', url: 'https://www.tiktok.com/@dadssi.digital?_r=1&_t=ZS-93F90cuPQ0d', color: 'neon-green' },
+  { name: 'GitHub', url: 'https://github.com/Dadssi', color: 'neon-purple' },
 ];
 
 export const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [params] = useSearchParams();
+  const success = params.get("success");
+
 
   return (
     <section className="relative py-32 px-6" id="contact">
@@ -92,6 +99,7 @@ export const ContactSection = () => {
                 <motion.a
                   key={link.name}
                   href={link.url}
+                  target="_blank"
                   className="px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:border-transparent transition-all"
                   style={{
                     '--hover-bg': `hsl(var(--${link.color}) / 0.1)`,
@@ -118,8 +126,11 @@ export const ContactSection = () => {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <form className="relative p-8 rounded-3xl bg-card border border-border/50">
-              {/* Decorative elements */}
+            <form
+              action="https://formspree.io/f/mqeewbzo"
+              method="POST"
+              className="relative p-8 rounded-3xl bg-card border border-border/50"
+            >
               <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-primary/10 blur-3xl" />
               <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-secondary/10 blur-3xl" />
 
@@ -129,14 +140,19 @@ export const ContactSection = () => {
                     <label className="block text-sm font-medium mb-2">Name</label>
                     <input
                       type="text"
+                      name="name"
+                      required
                       placeholder="John Doe"
                       className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
+
                   <div>
                     <label className="block text-sm font-medium mb-2">Email</label>
                     <input
                       type="email"
+                      name="email"
+                      required
                       placeholder="john@example.com"
                       className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                     />
@@ -147,19 +163,41 @@ export const ContactSection = () => {
                   <label className="block text-sm font-medium mb-2">Subject</label>
                   <input
                     type="text"
+                    name="subject"
+                    required
                     placeholder="Project Inquiry"
                     className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                   />
                 </div>
+                {/* Just to stay in the page */}
+                <input
+                  type="hidden"
+                  name="_redirect"
+                  value="https://dadssidigital.com/contact?success=true"
+                />
+
 
                 <div>
                   <label className="block text-sm font-medium mb-2">Message</label>
                   <textarea
                     rows={5}
+                    name="message"
+                    required
                     placeholder="Tell me about your project..."
                     className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none"
                   />
                 </div>
+
+                {/* Anti-spam (honeypot) */}
+                <input type="text" name="_gotcha" className="hidden" />
+
+                {/* Optionnel: redirect après envoi */}
+                {/* <input type="hidden" name="_redirect" value="https://dadssidigital.com/thank-you" /> */}
+                <input
+  type="hidden"
+  name="_redirect"
+  value="https://dadssidigital.com/contact?success=true"
+/>
 
                 <motion.button
                   type="submit"
@@ -171,7 +209,14 @@ export const ContactSection = () => {
                   <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </motion.button>
               </div>
+              {success && (
+                <div className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 text-center">
+                  ✅ Your message has been sent successfully. I’ll get back to you shortly.
+                </div>
+              )}
+
             </form>
+
           </motion.div>
         </div>
       </div>

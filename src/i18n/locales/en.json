@@ -1,0 +1,22 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Let's Talk"
+  },
+  "hero": {
+    "title": "Creative Developer & Motion Designer",
+    "subtitle": "I design and build digital experiences that convert, engage, and inspire."
+  },
+  "projects": {
+    "badge": "Portfolio",
+    "title": "Selected Projects",
+    "titlePart1": "Selected",
+    "titlePart2": "Projects",
+    "cta": "View All Projects"
+  },
+  "blog": {
+    "title": "The Blog",
+    "subtitle": "Insights on web, motion, and digital creativity"
+  }
+}
