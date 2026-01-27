@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Code, Palette, Film, Sparkles, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
 
 const services = [
   {

@@ -1,11 +1,14 @@
 {
   "nav": {
-    "projects": {
+    "Home": "Accueil",
+    "Services": "Services",
+    "Projects": {
     "titlePart1": "Projets",
     "titlePart2": "Sélectionnés"
     },
-    "blog": "Blog",
-    "contact": "Discutons"
+    "About": "à propos",
+    "Blog": "Blog",
+    "Contact": "Discutons"
   },
   "hero": {
     "title": "Développeur Créatif & Motion Designer",

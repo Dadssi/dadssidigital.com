@@ -1,6 +1,8 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Download, Award, Clock, Users } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
 
 const stats = [
   { icon: Clock, value: '3+', label: 'Years Experience', color: 'neon-cyan' },
@@ -17,6 +19,7 @@ const tools = [
 export const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useTranslation();
 
   return (
     <section className="relative py-32 px-6" id="about">
@@ -93,7 +96,7 @@ export const AboutSection = () => {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.2 }}
             >
-              About Me
+              t('about.badge')
             </motion.span>
             
             <h2 className="text-4xl md:text-5xl font-bold mb-6">

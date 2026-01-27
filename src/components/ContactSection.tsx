@@ -2,6 +2,8 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { ArrowRight, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useSearchParams } from "react-router-dom";
+import { useTranslation } from 'react-i18next';
+
 
 
 

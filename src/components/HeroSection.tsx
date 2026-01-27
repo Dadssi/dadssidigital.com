@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Code, Palette, Film, Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
 
 const skills = [
   { icon: Code, label: 'Web Development', color: 'brand-orange' },
@@ -43,7 +45,7 @@ const AnimatedText = ({ text, className }: { text: string; className?: string })
 
 export const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6 pt-24">
+    <section className="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-24 md:pb-0">
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
@@ -107,6 +109,24 @@ export const HeroSection = () => {
               >
                 Get In Touch
               </motion.a>
+              <div className="md:hidden lg:hidden absolute left-1/2 bottom-60 ">
+                {/* Scroll Indicator for Mobile*/}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.5 }}
+                    className="absolute bottom-10 left-1/2 -translate-x-1/2"
+                  >
+                    <motion.div
+                      animate={{ y: [0, 10, 0] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                      className="flex flex-col items-center gap-2 text-muted-foreground"
+                    >
+                      <span className="text-xs uppercase tracking-widest">Scroll</span>
+                      <ArrowDown size={20} />
+                    </motion.div>
+                  </motion.div>
+              </div>
             </motion.div>
 
             {/* Skills Pills */}
@@ -214,7 +234,7 @@ export const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
+          className="hidden md:absolute bottom-10 left-1/2 -translate-x-1/2"
         >
           <motion.div
             animate={{ y: [0, 10, 0] }}

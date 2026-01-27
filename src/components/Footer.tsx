@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Heart } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
 
 const footerLinks = [
   {
