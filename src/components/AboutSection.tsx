@@ -96,7 +96,7 @@ export const AboutSection = () => {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.2 }}
             >
-              t('about.badge')
+              {/* t('about.badge') */}
             </motion.span>
             
             <h2 className="text-4xl md:text-5xl font-bold mb-6">

@@ -4,30 +4,39 @@ export type ProjectCategory = 'motion' | 'web' | 'graphic' | 'video';
 
 export interface Project {
   /** Core identity */
-  id: number; // ✅ ID NUMÉRIQUE
-  slug: string; // utile pour SEO et URLs propres
+  id: number;
+  slug: string;
   title: string;
   subtitle: string;
   category: ProjectCategory;
 
   /** Preview image for Projects grid */
-  thumbnail: string; // ✅ NOUVEAU (obligatoire)
+  thumbnail: string;
 
   /** Main media shown in project detail */
   heroMedia: {
     type: 'video' | 'image' | 'slider';
-    src: string;
-    poster?: string;
-    images?: string[];
+    src: string; // for image/video main
+    poster?: string; // for video
+    images?: string[]; // for slider (gallery style)
   };
 
   /** Tech & classification */
   tags: string[];
   tools: string[];
 
-  /** Optional links (mainly for dev projects) */
-  github?: string; // ✅ NOUVEAU (optionnel)
-  liveUrl?: string; // (optionnel mais très utile)
+  /** Optional links */
+  github?: string;
+
+  /**
+   * ✅ liveUrl
+   * - REQUIRED for web projects
+   * - Optional for motion/video/graphic
+   */
+  liveUrl?: string;
+
+  /** Optional label for the live URL button (ex: "View on Behance") */
+  liveLabel?: string;
 
   /** Project snapshot (quick facts) */
   snapshot: {
@@ -76,6 +85,9 @@ export interface Project {
     valuePoints: string[];
   };
 
-  /** Navigation */
-  nextProjectId?: number;
+  /**
+   * ✅ Navigation
+   * Now that you route by slug, keep nextProjectSlug instead of id
+   */
+  nextProjectSlug?: string;
 }
