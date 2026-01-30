@@ -20,6 +20,7 @@ export const ContactSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [params] = useSearchParams();
   const success = params.get("success");
+  const { t } = useTranslation();
 
 
   return (
@@ -39,16 +40,16 @@ export const ContactSection = () => {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.2 }}
             >
-              Get In Touch
+              {t('contactSection.badge')}
             </motion.span>
             
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Let's Create Something <span className="text-gradient">Amazing</span>
+              {t('contactSection.titleLead')}{' '}
+              <span className="text-gradient">{t('contactSection.titleHighlight')}</span>
             </h2>
             
             <p className="text-lg text-muted-foreground mb-10 max-w-lg">
-              Have a project in mind? Let's discuss how we can bring your vision to life. 
-              I'm always excited to collaborate on innovative ideas.
+              {t('contactSection.description')}
             </p>
 
             {/* Contact Info */}
@@ -62,7 +63,7 @@ export const ContactSection = () => {
                   <Mail size={20} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
+                  <p className="text-sm text-muted-foreground">{t('contactSection.info.email')}</p>
                   <p className="font-medium group-hover:text-primary transition-colors">contact@dadssidigital.com</p>
                 </div>
               </motion.a>
@@ -76,7 +77,7 @@ export const ContactSection = () => {
                   <Phone size={20} className="text-secondary" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Phone</p>
+                  <p className="text-sm text-muted-foreground">{t('contactSection.info.phone')}</p>
                   <p className="font-medium group-hover:text-secondary transition-colors">+212 661 88 43 96</p>
                 </div>
               </motion.a>
@@ -89,8 +90,8 @@ export const ContactSection = () => {
                   <MapPin size={20} className="text-accent" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Location</p>
-                  <p className="font-medium">Midelt, Morocco</p>
+                  <p className="text-sm text-muted-foreground">{t('contactSection.info.location')}</p>
+                  <p className="font-medium">{t('contactSection.info.locationValue')}</p>
                 </div>
               </motion.div>
             </div>
@@ -139,35 +140,35 @@ export const ContactSection = () => {
               <div className="relative space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium mb-2">Name</label>
+                    <label className="block text-sm font-medium mb-2">{t('contactSection.form.name')}</label>
                     <input
                       type="text"
                       name="name"
                       required
-                      placeholder="John Doe"
+                      placeholder={t('contactSection.form.namePlaceholder')}
                       className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2">Email</label>
+                    <label className="block text-sm font-medium mb-2">{t('contactSection.form.email')}</label>
                     <input
                       type="email"
                       name="email"
                       required
-                      placeholder="john@example.com"
+                      placeholder={t('contactSection.form.emailPlaceholder')}
                       className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Subject</label>
+                  <label className="block text-sm font-medium mb-2">{t('contactSection.form.subject')}</label>
                   <input
                     type="text"
                     name="subject"
                     required
-                    placeholder="Project Inquiry"
+                    placeholder={t('contactSection.form.subjectPlaceholder')}
                     className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                   />
                 </div>
@@ -180,12 +181,12 @@ export const ContactSection = () => {
 
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Message</label>
+                  <label className="block text-sm font-medium mb-2">{t('contactSection.form.message')}</label>
                   <textarea
                     rows={5}
                     name="message"
                     required
-                    placeholder="Tell me about your project..."
+                    placeholder={t('contactSection.form.messagePlaceholder')}
                     className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none"
                   />
                 </div>
@@ -207,13 +208,13 @@ export const ContactSection = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  Send Message
+                  {t('contactSection.form.submit')}
                   <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </motion.button>
               </div>
               {success && (
                 <div className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 text-center">
-                  ✅ Your message has been sent successfully. I’ll get back to you shortly.
+                  {t('contactSection.form.success')}
                 </div>
               )}
 

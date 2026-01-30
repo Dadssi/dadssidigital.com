@@ -2,13 +2,8 @@ import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { categoryColors } from '@/data/projects';
+import { categoryColors, getLocalizedProject, projects } from '@/data/projects';
 import { useTranslation } from 'react-i18next'
-
-
-
-
-import { projects } from '@/data/projects';
 import { Project } from '@/types/project';
 
 const ProjectCard = ({
@@ -22,6 +17,7 @@ const ProjectCard = ({
   const isInView = useInView(ref, { once: true, margin: '-50px' });
   const [isHovered, setIsHovered] = useState(false);
   const projectColor = categoryColors[project.category];
+  const { t } = useTranslation();
   
 
 
@@ -79,7 +75,7 @@ const ProjectCard = ({
                   color: `hsl(${projectColor.base})`,
                 }}
               >
-                {project.category}
+                {t(`projectCategories.${project.category}`)}
               </span>
 
               {/* Title */}
@@ -138,7 +134,7 @@ const ProjectCard = ({
 export const ProjectsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <section className="relative py-32 px-6" id="projects">
@@ -158,14 +154,14 @@ export const ProjectsSection = () => {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.2 }}
             >
-              Portfolio
+              {t('projectsSection.badge')}
             </motion.span>
 
             
             <h2 className="text-4xl md:text-5xl font-bold">
-              {t("projects.titlePart1")}{' '}
+              {t("projectsSection.titlePart1")}{' '}
               <span className="text-gradient-secondary">
-                {t("projects.titlePart2")}
+                {t("projectsSection.titlePart2")}
               </span>
             </h2>
 
@@ -176,7 +172,7 @@ export const ProjectsSection = () => {
             to="/projects"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border hover:border-secondary hover:text-secondary transition-colors group"
           >
-            View All Projects
+            {t('projectsSection.cta')}
             <ExternalLink
               size={16}
               className="group-hover:translate-x-1 transition-transform"
@@ -189,7 +185,7 @@ export const ProjectsSection = () => {
           {projects.slice(0, 6).map((project, index) => (
             <ProjectCard
               key={project.id}
-              project={project}
+              project={getLocalizedProject(project, i18n.language)}
               index={index}
             />
           ))}

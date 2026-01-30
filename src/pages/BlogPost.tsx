@@ -7,22 +7,13 @@ import { CustomCursor } from '@/components/CustomCursor';
 import { Navigation } from '@/components/Navigation';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { Footer } from '@/components/Footer';
-import { posts } from '@/data/posts';
-import type { Post } from '@/types/post';
+import { getLocalizedPost, posts } from '@/data/posts';
+import { useTranslation } from 'react-i18next';
 
-// Category label for UI (optional but nice)
-const categoryLabel: Record<Post['category'], string> = {
-  web: 'Web Dev',
-  design: 'Design',
-  video: 'Video',
-  motion: 'Motion',
-  creativity: 'Creativity',
-};
-
-const formatDate = (iso: string) => {
+const formatDate = (iso: string, locale: string) => {
   try {
     // Example output: "Dec 5, 2024"
-    return new Date(iso).toLocaleDateString('en-US', {
+    return new Date(iso).toLocaleDateString(locale, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -54,11 +45,14 @@ const renderContentToHtml = (content: string) => {
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language.toLowerCase().startsWith('fr') ? 'fr-FR' : 'en-US';
 
   const post = useMemo(() => {
     if (!slug) return null;
-    return posts.find((p) => p.slug === slug) ?? null;
-  }, [slug]);
+    const base = posts.find((p) => p.slug === slug) ?? null;
+    return base ? getLocalizedPost(base, i18n.language) : null;
+  }, [slug, i18n.language]);
 
   if (!post) {
     return (
@@ -68,50 +62,14 @@ const BlogPost = () => {
         <Navigation />
         {/* Helmet */}
         <Helmet>
-            <title>{post.seo?.title || `${post.title} | Dadssi Digital`}</title>
-            
-            <meta
-                name="description"
-                content={
-                post.seo?.description ||
-                post.excerpt
-                }
-            />
-
-            {/* Canonical URL */}
-            <link
-                rel="canonical"
-                href={`https://dadssi-digital.com/blog/${post.slug}`}
-            />
-
-            {/* Open Graph */}
-            <meta property="og:type" content="article" />
-            <meta property="og:title" content={post.title} />
-            <meta property="og:description" content={post.excerpt} />
-            <meta property="og:image" content={post.seo?.ogImage || post.coverImage} />
-            <meta
-                property="og:url"
-                content={`https://dadssi-digital.com/blog/${post.slug}`}
-            />
-
-            {/* Twitter Card */}
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={post.title} />
-            <meta name="twitter:description" content={post.excerpt} />
-            <meta name="twitter:image" content={post.seo?.ogImage || post.coverImage} />
-
-            {/* Article Meta */}
-            <meta
-                property="article:published_time"
-                content={post.publishedAt}
-            />
-            </Helmet>
+          <title>{t('blogPost.notFoundTitle')}</title>
+        </Helmet>
 
         <main className="relative z-10 pt-32 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl font-bold text-foreground mb-4">Post Not Found</h1>
+            <h1 className="text-4xl font-bold text-foreground mb-4">{t('blogPost.notFoundTitle')}</h1>
             <Link to="/blog" className="text-primary hover:underline">
-              ← Back to Blog
+              ← {t('blogPost.notFoundBack')}
             </Link>
           </div>
         </main>
@@ -148,7 +106,7 @@ const BlogPost = () => {
                 className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Back to Blog
+                {t('blogPost.backToBlog')}
               </Link>
             </motion.div>
 
@@ -160,7 +118,7 @@ const BlogPost = () => {
               className="mb-12"
             >
               <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-                {categoryLabel[post.category] ?? post.category}
+                {t(`blogCategories.${post.category}`)}
               </span>
 
               <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
@@ -171,11 +129,11 @@ const BlogPost = () => {
               <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground mb-8">
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-primary" />
-                  <span>{formatDate(post.publishedAt)}</span>
+                  <span>{formatDate(post.publishedAt, locale)}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-primary" />
-                  <span>{post.readTimeMinutes} min read</span>
+                  <span>{post.readTimeMinutes} {t('blogPost.readTime')}</span>
                 </div>
               </div>
 
@@ -188,7 +146,7 @@ const BlogPost = () => {
                 />
                 <div>
                   <p className="font-semibold text-foreground">Mohamed Abdelhak</p>
-                  <p className="text-sm text-muted-foreground">Creative Developer</p>
+                  <p className="text-sm text-muted-foreground">{t('blogPost.authorTitle')}</p>
                 </div>
               </div>
             </motion.header>
@@ -258,7 +216,7 @@ const BlogPost = () => {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <Share2 className="w-5 h-5" />
-                  <span>Share this article</span>
+                  <span>{t('blogPost.shareLabel')}</span>
                 </div>
                 <div className="flex gap-3">
                   <a
@@ -297,22 +255,22 @@ const BlogPost = () => {
               className="text-center py-16 px-8 rounded-3xl border border-border/50 bg-card/30 backdrop-blur-sm"
             >
               <h2 className="text-3xl font-bold text-foreground mb-4">
-                Enjoyed this article?
+                {t('blogPost.cta.title')}
               </h2>
               <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-                Subscribe to get more articles, tutorials, and creative insights delivered to your inbox.
+                {t('blogPost.cta.subtitle')}
               </p>
               <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
                 <input
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder={t('blogPost.cta.placeholder')}
                   className="flex-1 px-6 py-3 rounded-full bg-muted border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50"
                 />
                 <button
                   type="submit"
                   className="px-8 py-3 bg-primary text-primary-foreground rounded-full font-medium hover:glow-cyan transition-shadow"
                 >
-                  Subscribe
+                  {t('blogPost.cta.button')}
                 </button>
               </form>
             </motion.div>

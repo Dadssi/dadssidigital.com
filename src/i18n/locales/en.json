@@ -1,22 +1,397 @@
 {
   "nav": {
+    "home": "Home",
+    "services": "Services",
     "projects": "Projects",
+    "about": "About",
     "blog": "Blog",
-    "contact": "Let's Talk"
+    "contact": "Contact",
+    "language": "Language",
+    "cta": "Let's Talk",
+    "whatsappMessage": "Hello Dadssi! I would like to talk.",
+    "toggleMenu": "Toggle menu"
   },
   "hero": {
-    "title": "Creative Developer & Motion Designer",
-    "subtitle": "I design and build digital experiences that convert, engage, and inspire."
+    "badge": "Available for freelance work",
+    "titleLines": ["For Modern", "Digital", "Experiences"],
+    "subtitle": "Crafting immersive digital experiences through code, design, and motion. Transforming ideas into stunning visual realities.",
+    "primaryCta": "View My Work",
+    "secondaryCta": "Get In Touch",
+    "scroll": "Scroll",
+    "skills": ["Web Development", "Graphic Design", "Video Editing", "Motion Graphics"]
   },
-  "projects": {
+  "servicesSection": {
+    "badge": "What I Do",
+    "title": "Services & Expertise",
+    "subtitle": "Comprehensive digital solutions tailored to bring your vision to life. From concept to execution, I deliver excellence in every project.",
+    "learnMore": "Learn More",
+    "items": {
+      "web": {
+        "title": "Web Development",
+        "description": "Building responsive, performant websites and web applications with modern technologies and best practices.",
+        "tags": ["React", "WordPress", "PHP", "Laravel"]
+      },
+      "graphic": {
+        "title": "Graphic Design",
+        "description": "Creating stunning visual identities, logos, and marketing materials that capture your brand essence.",
+        "tags": ["Branding", "UI/UX", "Print", "Digital"]
+      },
+      "video": {
+        "title": "Video Editing",
+        "description": "Professional video editing services for commercials, social media content, and cinematic productions.",
+        "tags": ["Premiere Pro", "DaVinci", "Color Grading", "VFX"]
+      },
+      "motion": {
+        "title": "Motion Graphics",
+        "description": "Bringing ideas to life with captivating animations, motion design, and visual effects.",
+        "tags": ["After Effects", "3D Animation", "Blender", "SVG"]
+      }
+    }
+  },
+  "projectsSection": {
     "badge": "Portfolio",
-    "title": "Selected Projects",
     "titlePart1": "Selected",
     "titlePart2": "Projects",
     "cta": "View All Projects"
   },
-  "blog": {
-    "title": "The Blog",
-    "subtitle": "Insights on web, motion, and digital creativity"
+  "aboutSection": {
+    "badge": "About Me",
+    "titleLead": "Creative",
+    "titleHighlight": "Developer",
+    "titleTrail": "& Designer",
+    "intro": "I'm a passionate digital creator with over 5 years of experience in web development, graphic design, video editing, and motion graphics. I believe in the power of combining technology with creativity to build impactful digital experiences.",
+    "body": "My approach focuses on clean code, stunning visuals, and seamless animations. Whether it's building a complex web application or crafting a cinematic video, I bring the same level of dedication and attention to detail to every project.",
+    "stats": {
+      "years": "Years Experience",
+      "clients": "Happy Clients",
+      "projects": "Projects Completed",
+      "yearsShort": "Years Exp.",
+      "projectsShort": "Projects"
+    },
+    "toolsTitle": "Tools & Technologies",
+    "cta": "Download CV"
+  },
+  "contactSection": {
+    "badge": "Get In Touch",
+    "titleLead": "Let's Create Something",
+    "titleHighlight": "Amazing",
+    "description": "Have a project in mind? Let's discuss how we can bring your vision to life. I'm always excited to collaborate on innovative ideas.",
+    "info": {
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "locationValue": "Midelt, Morocco"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "namePlaceholder": "John Doe",
+      "emailPlaceholder": "john@example.com",
+      "subjectPlaceholder": "Project Inquiry",
+      "messagePlaceholder": "Tell me about your project...",
+      "submit": "Send Message",
+      "success": "✅ Your message has been sent successfully. I'll get back to you shortly."
+    }
+  },
+  "footer": {
+    "description": "Crafting digital experiences that inspire, engage, and convert. Let's build something extraordinary together.",
+    "newsletterPlaceholder": "Enter your email",
+    "newsletterButton": "Subscribe",
+    "sections": {
+      "navigation": "Navigation",
+      "services": "Services",
+      "connect": "Connect"
+    },
+    "copyright": "All rights reserved."
+  },
+  "servicesPage": {
+    "badge": "What I Offer",
+    "titleLead": "My",
+    "titleHighlight": "Services",
+    "subtitle": "Comprehensive digital solutions tailored to bring your vision to life with creativity and technical excellence.",
+    "serviceCta": "Get Started",
+    "items": {
+      "web": {
+        "title": "Web Development",
+        "description": "Building modern, responsive, and performant web applications using cutting-edge technologies.",
+        "features": [
+          "Custom WordPress Development",
+          "React & Next.js Applications",
+          "E-commerce Solutions",
+          "API Development & Integration",
+          "Performance Optimization",
+          "SEO Implementation"
+        ]
+      },
+      "graphic": {
+        "title": "Graphic Design",
+        "description": "Creating stunning visual identities and designs that communicate your brand message effectively.",
+        "features": [
+          "Brand Identity Design",
+          "Logo Creation",
+          "Marketing Materials",
+          "Social Media Graphics",
+          "Print Design",
+          "UI/UX Design"
+        ]
+      },
+      "video": {
+        "title": "Video Editing",
+        "description": "Professional video editing services that bring your stories to life with cinematic quality.",
+        "features": [
+          "Commercial Video Editing",
+          "YouTube Content",
+          "Color Grading",
+          "Sound Design",
+          "Motion Tracking",
+          "Multi-cam Editing"
+        ]
+      },
+      "motion": {
+        "title": "Motion Graphics",
+        "description": "Dynamic animations and motion design that captivate audiences and elevate your content.",
+        "features": [
+          "Animated Logos",
+          "Explainer Videos",
+          "Title Sequences",
+          "3D Animation",
+          "Visual Effects",
+          "Kinetic Typography"
+        ]
+      }
+    },
+    "process": {
+      "titleLead": "My",
+      "titleHighlight": "Process",
+      "subtitle": "A structured approach to deliver exceptional results",
+      "steps": [
+        { "step": "01", "title": "Discovery", "description": "Understanding your goals, audience, and requirements" },
+        { "step": "02", "title": "Strategy", "description": "Creating a roadmap and defining the project scope" },
+        { "step": "03", "title": "Design", "description": "Crafting visual concepts and prototypes" },
+        { "step": "04", "title": "Development", "description": "Building and refining the final product" },
+        { "step": "05", "title": "Launch", "description": "Deploying and ensuring everything works perfectly" }
+      ]
+    },
+    "cta": {
+      "title": "Ready to Start Your Project?",
+      "description": "Let's discuss how I can help bring your ideas to life with my expertise.",
+      "button": "Get In Touch"
+    }
+  },
+  "projectsPage": {
+    "badge": "Portfolio",
+    "titleLead": "Featured",
+    "titleHighlight": "Projects",
+    "subtitle": "A selection of my best work across web development, design, video editing, and motion graphics.",
+    "categories": {
+      "all": "All Projects",
+      "web": "Web Dev",
+      "graphic": "Design",
+      "video": "Video",
+      "motion": "Motion"
+    },
+    "cta": {
+      "prompt": "Interested in working together?",
+      "button": "Start a Project"
+    }
+  },
+  "aboutPage": {
+    "badge": "About Me",
+    "titleLead": "Creative",
+    "titleHighlight": "Developer",
+    "titleTrail": "& Designer",
+    "intro": "I'm Dadssi Mohamed Abdelhak a passionate creative professional with over 3 years of professional experience in web development, graphic design, video editing, and motion graphics. I believe in the power of combining technical expertise with creative vision to deliver exceptional digital experiences.",
+    "body": "Based in the digital realm, I work with clients worldwide to transform their ideas into stunning visual realities. Whether it's building a custom website, crafting a brand identity, or creating captivating motion content, I bring the same level of dedication and innovation to every project.",
+    "meta": {
+      "location": "Remote Worldwide",
+      "availability": "Available for Projects"
+    },
+    "downloadCta": "Download CV",
+    "stats": {
+      "projects": "Projects Completed",
+      "clients": "Happy Clients",
+      "years": "Years Experience",
+      "skills": "Skills"
+    },
+    "skills": {
+      "titleLead": "Skills &",
+      "titleHighlight": "Expertise",
+      "subtitle": "Tools and technologies I use to bring ideas to life",
+      "groups": [
+        {
+          "category": "Development",
+          "items": ["WordPress", "PHP", "JavaScript", "React", "TypeScript", "GSAP", "HTML/CSS", "MySQL"]
+        },
+        {
+          "category": "Design",
+          "items": ["Figma", "Photoshop", "Illustrator", "InDesign", "UI/UX", "Branding"]
+        },
+        {
+          "category": "Video",
+          "items": ["Premiere Pro", "DaVinci Resolve", "Final Cut Pro", "Color Grading", "Sound Design"]
+        },
+        {
+          "category": "Motion",
+          "items": ["After Effects", "Cinema 4D", "Blender", "Lottie", "Animation"]
+        }
+      ]
+    },
+    "timeline": {
+      "titleLead": "My",
+      "titleHighlight": "Journey",
+      "subtitle": "Key milestones in my professional career",
+      "items": [
+        {
+          "year": "2025",
+          "title": "Founder & Digital Solutions Specialist",
+          "company": "Dadssi Digital",
+          "description": "Launched my professional startup, providing end-to-end digital services, from high-performance web development to advanced visual storytelling."
+        },
+        {
+          "year": "2024",
+          "title": "Full Stack Web Developer",
+          "company": "Youcode (UM6P)",
+          "description": "Earned a Full Stack Diploma, mastering React, Laravel, and Agile methodologies (Scrum). Specialized in building scalable applications with professional tools like Jira and Git."
+        },
+        {
+          "year": "2022",
+          "title": "Motion Designer & Video Editor",
+          "company": "Self Directed",
+          "description": "Self-taught expert in cinematic editing and 3D motion graphics. Mastering Premiere Pro, After Effects, and Blender to create hight-impact visual content."
+        },
+        {
+          "year": "2020",
+          "title": "Graphic Designer",
+          "company": "Self-Directed",
+          "description": "Began my creative journey by mastering the Adobe Suite (Photoshop/Illustrator), focusing on brand identity and professional visual communication."
+        },
+        {
+          "year": "2012",
+          "title": "Business Management Specialist",
+          "company": "Professional Training Institute",
+          "description": "Earned a Specialized Technician Diploma in Business Management, developing a solid foundation in administration, strategy, and organizational efficiency."
+        }
+      ]
+    }
+  },
+  "contactPage": {
+    "badge": "Get In Touch",
+    "titleLead": "Let's",
+    "titleHighlight": "Connect",
+    "subtitle": "Have a project in mind or just want to chat? I'd love to hear from you.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "namePlaceholder": "Your name",
+      "emailPlaceholder": "your@email.com",
+      "subjectPlaceholder": "Project inquiry",
+      "messagePlaceholder": "Tell me about your project...",
+      "submit": "Send Message"
+    },
+    "toast": {
+      "title": "Message Sent!",
+      "description": "Thank you for reaching out. I'll get back to you soon."
+    },
+    "info": {
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "locationValue": "Remote Worldwide"
+    },
+    "socialTitle": "Follow Me",
+    "availability": {
+      "title": "Currently Available",
+      "body": "I'm open to freelance projects and collaborations. Let's create something amazing together!"
+    },
+    "responseTime": {
+      "label": "Average response time:",
+      "time": "within 24 hours"
+    }
+  },
+  "blogPage": {
+    "seoTitle": "Creative Blog for Web, Motion & Design | Dadssi Digital",
+    "seoDescription": "Articles, tutorials and insights on web development, motion design, video editing and creative workflows.",
+    "badge": "Articles & Insights",
+    "titleLead": "The",
+    "titleHighlight": "Blog",
+    "subtitle": "Thoughts, tutorials, and insights on web development, design, video editing, and the creative industry.",
+    "categories": {
+      "all": "All",
+      "web": "Web Dev",
+      "design": "Design",
+      "video": "Video",
+      "motion": "Motion",
+      "creativity": "Creativity"
+    },
+    "featuredLabel": "Featured",
+    "readArticle": "Read Article",
+    "minLabel": "min",
+    "newsletter": {
+      "title": "Stay Updated",
+      "subtitle": "Subscribe to get the latest articles, tutorials, and creative insights delivered to your inbox.",
+      "placeholder": "Enter your email",
+      "button": "Subscribe"
+    }
+  },
+  "blogPost": {
+    "notFoundTitle": "Post Not Found",
+    "notFoundBack": "Back to Blog",
+    "backToBlog": "Back to Blog",
+    "readTime": "min read",
+    "authorTitle": "Creative Developer",
+    "shareLabel": "Share this article",
+    "cta": {
+      "title": "Enjoyed this article?",
+      "subtitle": "Subscribe to get more articles, tutorials, and creative insights delivered to your inbox.",
+      "placeholder": "Enter your email",
+      "button": "Subscribe"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "subtitle": "Oops! Page not found",
+    "cta": "Return to Home"
+  },
+  "projectDetail": {
+    "notFound": "Project not found.",
+    "backToProjects": "Back to Projects",
+    "viewProject": "View Project",
+    "snapshot": {
+      "client": "Client",
+      "industry": "Industry",
+      "projectType": "Project Type",
+      "role": "Role"
+    },
+    "sections": {
+      "context": "Context & Objective",
+      "challenge": "The Challenge",
+      "process": "Process",
+      "result": "Result"
+    },
+    "nextProject": "Next Project",
+    "discoverNext": "Discover Next",
+    "cta": "Start a Conversation"
+  },
+  "projectGallery": {
+    "selectImage": "Select image {{index}}",
+    "thumbnailAlt": "{{title}} thumbnail {{index}}"
+  },
+  "projectCategories": {
+    "motion": "Motion Graphics",
+    "web": "Web Development",
+    "graphic": "Graphic Design",
+    "video": "Video Editing"
+  },
+  "blogCategories": {
+    "all": "All",
+    "web": "Web Dev",
+    "design": "Design",
+    "video": "Video",
+    "motion": "Motion",
+    "creativity": "Creativity"
   }
 }

@@ -5,79 +5,27 @@ import { CustomCursor } from '@/components/CustomCursor';
 import { Navigation } from '@/components/Navigation';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { Footer } from '@/components/Footer';
+import { useTranslation } from 'react-i18next';
 
-const services = [
-  {
-    icon: Code,
-    title: 'Web Development',
-    description: 'Building modern, responsive, and performant web applications using cutting-edge technologies.',
-    features: [
-      'Custom WordPress Development',
-      'React & Next.js Applications',
-      'E-commerce Solutions',
-      'API Development & Integration',
-      'Performance Optimization',
-      'SEO Implementation',
-    ],
-    color: 'cyan',
-    gradient: 'from-cyan-500 to-blue-500',
-  },
-  {
-    icon: Palette,
-    title: 'Graphic Design',
-    description: 'Creating stunning visual identities and designs that communicate your brand message effectively.',
-    features: [
-      'Brand Identity Design',
-      'Logo Creation',
-      'Marketing Materials',
-      'Social Media Graphics',
-      'Print Design',
-      'UI/UX Design',
-    ],
-    color: 'purple',
-    gradient: 'from-purple-500 to-pink-500',
-  },
-  {
-    icon: Video,
-    title: 'Video Editing',
-    description: 'Professional video editing services that bring your stories to life with cinematic quality.',
-    features: [
-      'Commercial Video Editing',
-      'YouTube Content',
-      'Color Grading',
-      'Sound Design',
-      'Motion Tracking',
-      'Multi-cam Editing',
-    ],
-    color: 'pink',
-    gradient: 'from-pink-500 to-rose-500',
-  },
-  {
-    icon: Sparkles,
-    title: 'Motion Graphics',
-    description: 'Dynamic animations and motion design that captivate audiences and elevate your content.',
-    features: [
-      'Animated Logos',
-      'Explainer Videos',
-      'Title Sequences',
-      '3D Animation',
-      'Visual Effects',
-      'Kinetic Typography',
-    ],
-    color: 'green',
-    gradient: 'from-green-500 to-emerald-500',
-  },
-];
-
-const process = [
-  { step: '01', title: 'Discovery', description: 'Understanding your goals, audience, and requirements' },
-  { step: '02', title: 'Strategy', description: 'Creating a roadmap and defining the project scope' },
-  { step: '03', title: 'Design', description: 'Crafting visual concepts and prototypes' },
-  { step: '04', title: 'Development', description: 'Building and refining the final product' },
-  { step: '05', title: 'Launch', description: 'Deploying and ensuring everything works perfectly' },
+const serviceConfigs = [
+  { key: 'web', icon: Code, color: 'cyan', gradient: 'from-cyan-500 to-blue-500' },
+  { key: 'graphic', icon: Palette, color: 'purple', gradient: 'from-purple-500 to-pink-500' },
+  { key: 'video', icon: Video, color: 'pink', gradient: 'from-pink-500 to-rose-500' },
+  { key: 'motion', icon: Sparkles, color: 'green', gradient: 'from-green-500 to-emerald-500' },
 ];
 
 const Services = () => {
+  const { t } = useTranslation();
+  const servicesContent = t('servicesPage.items', { returnObjects: true }) as Record<
+    string,
+    { title: string; description: string; features: string[] }
+  >;
+  const processSteps = t('servicesPage.process.steps', { returnObjects: true }) as Array<{
+    step: string;
+    title: string;
+    description: string;
+  }>;
+
   return (
     <div className="relative min-h-screen overflow-x-hidden">
       <CustomCursor />
@@ -95,22 +43,24 @@ const Services = () => {
               className="text-center mb-20"
             >
               <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-                What I Offer
+                {t('servicesPage.badge')}
               </span>
               <h1 className="text-5xl md:text-7xl font-bold mb-6">
-                <span className="text-foreground">My </span>
-                <span className="text-gradient">Services</span>
+                <span className="text-foreground">{t('servicesPage.titleLead')} </span>
+                <span className="text-gradient">{t('servicesPage.titleHighlight')}</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Comprehensive digital solutions tailored to bring your vision to life with creativity and technical excellence.
+                {t('servicesPage.subtitle')}
               </p>
             </motion.div>
 
             {/* Services Grid */}
             <div className="grid md:grid-cols-2 gap-8 mb-32">
-              {services.map((service, index) => (
+              {serviceConfigs.map((service, index) => {
+                const content = servicesContent[service.key];
+                return (
                 <motion.div
-                  key={service.title}
+                  key={service.key}
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -126,11 +76,11 @@ const Services = () => {
                       <service.icon className="w-8 h-8 text-white" />
                     </div>
                     
-                    <h3 className="text-2xl font-bold text-foreground mb-4">{service.title}</h3>
-                    <p className="text-muted-foreground mb-6">{service.description}</p>
+                    <h3 className="text-2xl font-bold text-foreground mb-4">{content?.title ?? ''}</h3>
+                    <p className="text-muted-foreground mb-6">{content?.description ?? ''}</p>
                     
                     <ul className="space-y-3 mb-8">
-                      {service.features.map((feature) => (
+                      {(content?.features ?? []).map((feature) => (
                         <li key={feature} className="flex items-center gap-3 text-muted-foreground">
                           <Check className="w-5 h-5 text-primary flex-shrink-0" />
                           <span>{feature}</span>
@@ -142,12 +92,13 @@ const Services = () => {
                       to="/contact"
                       className="inline-flex items-center gap-2 text-primary font-medium group/link"
                     >
-                      Get Started
+                      {t('servicesPage.serviceCta')}
                       <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </motion.div>
-              ))}
+              );
+              })}
             </div>
 
             {/* Process Section */}
@@ -159,11 +110,11 @@ const Services = () => {
             >
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                  <span className="text-foreground">My </span>
-                  <span className="text-gradient">Process</span>
+                  <span className="text-foreground">{t('servicesPage.process.titleLead')} </span>
+                  <span className="text-gradient">{t('servicesPage.process.titleHighlight')}</span>
                 </h2>
                 <p className="text-muted-foreground max-w-xl mx-auto">
-                  A structured approach to deliver exceptional results
+                  {t('servicesPage.process.subtitle')}
                 </p>
               </div>
 
@@ -171,7 +122,7 @@ const Services = () => {
                 <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent hidden md:block" />
                 
                 <div className="grid md:grid-cols-5 gap-8">
-                  {process.map((item, index) => (
+                  {processSteps.map((item, index) => (
                     <motion.div
                       key={item.step}
                       initial={{ opacity: 0, y: 20 }}
@@ -199,16 +150,16 @@ const Services = () => {
               className="text-center py-20 px-8 rounded-3xl border border-border/50 bg-card/30 backdrop-blur-sm"
             >
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Ready to Start Your Project?
+                {t('servicesPage.cta.title')}
               </h2>
               <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-                Let's discuss how I can help bring your ideas to life with my expertise.
+                {t('servicesPage.cta.description')}
               </p>
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-medium hover:glow-cyan transition-shadow"
               >
-                Get In Touch
+                {t('servicesPage.cta.button')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </motion.div>

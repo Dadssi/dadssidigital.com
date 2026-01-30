@@ -3,13 +3,6 @@ import { useRef } from 'react';
 import { Download, Award, Clock, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-
-const stats = [
-  { icon: Clock, value: '3+', label: 'Years Experience', color: 'neon-cyan' },
-  { icon: Users, value: '30+', label: 'Happy Clients', color: 'neon-purple' },
-  { icon: Award, value: '45+', label: 'Projects Completed', color: 'neon-pink' },
-];
-
 const tools = [
   'React', 'WordPress', 'PHP', 'JavaScript', 'TypeScript', 'GSAP',
   'Photoshop', 'Illustrator', 'Figma', 'After Effects', 'Premiere Pro',
@@ -20,6 +13,11 @@ export const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { t } = useTranslation();
+  const stats = [
+    { icon: Clock, value: '3+', label: t('aboutSection.stats.years'), color: 'neon-cyan' },
+    { icon: Users, value: '30+', label: t('aboutSection.stats.clients'), color: 'neon-purple' },
+    { icon: Award, value: '45+', label: t('aboutSection.stats.projects'), color: 'neon-pink' },
+  ];
 
   return (
     <section className="relative py-32 px-6" id="about">
@@ -68,7 +66,7 @@ export const AboutSection = () => {
                 transition={{ delay: 0.3 }}
               >
                 <div className="text-2xl font-bold text-primary">3+</div>
-                <div className="text-xs text-muted-foreground">Years Exp.</div>
+                <div className="text-xs text-muted-foreground">{t('aboutSection.stats.yearsShort')}</div>
               </motion.div>
 
               <motion.div
@@ -78,7 +76,7 @@ export const AboutSection = () => {
                 transition={{ delay: 0.5 }}
               >
                 <div className="text-2xl font-bold text-secondary">45+</div>
-                <div className="text-xs text-muted-foreground">Projects</div>
+                <div className="text-xs text-muted-foreground">{t('aboutSection.stats.projectsShort')}</div>
               </motion.div>
             </div>
           </motion.div>
@@ -96,23 +94,21 @@ export const AboutSection = () => {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.2 }}
             >
-              {/* t('about.badge') */}
+              {t('aboutSection.badge')}
             </motion.span>
             
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Creative <span className="text-gradient">Developer</span> & Designer
+              {t('aboutSection.titleLead')}{' '}
+              <span className="text-gradient">{t('aboutSection.titleHighlight')}</span>{' '}
+              {t('aboutSection.titleTrail')}
             </h2>
             
             <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              I'm a passionate digital creator with over 5 years of experience in web development, 
-              graphic design, video editing, and motion graphics. I believe in the power of 
-              combining technology with creativity to build impactful digital experiences.
+              {t('aboutSection.intro')}
             </p>
 
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              My approach focuses on clean code, stunning visuals, and seamless animations. 
-              Whether it's building a complex web application or crafting a cinematic video, 
-              I bring the same level of dedication and attention to detail to every project.
+              {t('aboutSection.body')}
             </p>
 
             {/* Stats */}
@@ -138,7 +134,7 @@ export const AboutSection = () => {
 
             {/* Tools */}
             <div className="mb-8">
-              <h4 className="text-sm font-medium mb-4 text-muted-foreground">Tools & Technologies</h4>
+              <h4 className="text-sm font-medium mb-4 text-muted-foreground">{t('aboutSection.toolsTitle')}</h4>
               <div className="flex flex-wrap gap-2">
                 {tools.map((tool, index) => (
                   <motion.span
@@ -163,7 +159,7 @@ export const AboutSection = () => {
               whileTap={{ scale: 0.95 }}
             >
               <Download size={18} />
-              Download CV
+              {t('aboutSection.cta')}
             </motion.a>
           </motion.div>
         </div>

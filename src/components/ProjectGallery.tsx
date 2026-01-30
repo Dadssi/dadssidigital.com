@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 type GalleryImage = {
   src: string;
@@ -13,6 +14,7 @@ export function ProjectGallery({
   images: Array<string | GalleryImage>;
   title: string;
 }) {
+  const { t } = useTranslation();
   const normalized = useMemo<GalleryImage[]>(() => {
     return (images ?? [])
       .map((img) =>
@@ -56,11 +58,11 @@ export function ProjectGallery({
                   ? 'border-primary ring-2 ring-primary/30'
                   : 'border-border/50 hover:border-primary/40'
               )}
-              aria-label={`Select image ${idx + 1}`}
+              aria-label={t('projectGallery.selectImage', { index: idx + 1 })}
             >
               <img
                 src={img.src}
-                alt={img.alt || `${title} thumbnail ${idx + 1}`}
+                alt={img.alt || t('projectGallery.thumbnailAlt', { title, index: idx + 1 })}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />

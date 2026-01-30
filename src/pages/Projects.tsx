@@ -5,19 +5,21 @@ import { CustomCursor } from '@/components/CustomCursor';
 import { Navigation } from '@/components/Navigation';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { Footer } from '@/components/Footer';
-import { projects } from '@/data/projects';
+import { getLocalizedProject, projects } from '@/data/projects';
 import type { Project } from '@/types/project';
-
-const categories = [
-  { id: 'all', label: 'All Projects', icon: null },
-  { id: 'web', label: 'Web Dev', icon: Code },
-  { id: 'design', label: 'Design', icon: Palette },
-  { id: 'video', label: 'Video', icon: Video },
-  { id: 'motion', label: 'Motion', icon: Sparkles },
-];
+import { useTranslation } from 'react-i18next';
 
 const Projects = () => {
+  const { t, i18n } = useTranslation();
   const [activeCategory, setActiveCategory] = useState<string>('all');
+
+  const categories = [
+    { id: 'all', label: t('projectsPage.categories.all'), icon: null },
+    { id: 'web', label: t('projectsPage.categories.web'), icon: Code },
+    { id: 'graphic', label: t('projectsPage.categories.graphic'), icon: Palette },
+    { id: 'video', label: t('projectsPage.categories.video'), icon: Video },
+    { id: 'motion', label: t('projectsPage.categories.motion'), icon: Sparkles },
+  ];
 
   const filteredProjects: Project[] =
     activeCategory === 'all'
@@ -42,16 +44,16 @@ const Projects = () => {
               className="text-center mb-16"
             >
               <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-                Portfolio
+                {t('projectsPage.badge')}
               </span>
 
               <h1 className="text-5xl md:text-7xl font-bold mb-6">
-                <span className="text-foreground">Featured </span>
-                <span className="text-gradient">Projects</span>
+                <span className="text-foreground">{t('projectsPage.titleLead')} </span>
+                <span className="text-gradient">{t('projectsPage.titleHighlight')}</span>
               </h1>
 
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                A selection of my best work across web development, design, video editing, and motion graphics.
+                {t('projectsPage.subtitle')}
               </p>
             </motion.div>
 
@@ -81,7 +83,9 @@ const Projects = () => {
             {/* Projects Grid */}
             <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <AnimatePresence mode="popLayout">
-                {filteredProjects.map((project, index) => (
+                {filteredProjects.map((project, index) => {
+                  const localizedProject = getLocalizedProject(project, i18n.language);
+                  return (
                   <motion.article
                     key={project.slug}
                     layout
@@ -97,7 +101,7 @@ const Projects = () => {
                       <div className="relative aspect-video overflow-hidden">
                         <img
                           src={project.thumbnail}
-                          alt={project.title}
+                          alt={localizedProject.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
@@ -127,15 +131,15 @@ const Projects = () => {
                       {/* Content */}
                       <div className="p-6">
                         <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                          {project.title}
+                          {localizedProject.title}
                         </h3>
 
                         <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                          {project.subtitle}
+                          {localizedProject.subtitle}
                         </p>
 
                         <div className="flex flex-wrap gap-2">
-                          {project.tags.map(tag => (
+                          {localizedProject.tags.map(tag => (
                             <span
                               key={tag}
                               className="px-3 py-1 text-xs rounded-full bg-muted text-muted-foreground"
@@ -148,7 +152,8 @@ const Projects = () => {
 
                     </div>
                   </motion.article>
-                ))}
+                );
+                })}
               </AnimatePresence>
             </motion.div>
 
@@ -160,14 +165,14 @@ const Projects = () => {
               className="text-center mt-20"
             >
               <p className="text-muted-foreground mb-6">
-                Interested in working together?
+                {t('projectsPage.cta.prompt')}
               </p>
 
               <a
                 href="/contact"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-medium hover:glow-cyan transition-shadow"
               >
-                Start a Project
+                {t('projectsPage.cta.button')}
                 <ArrowRight className="w-5 h-5" />
               </a>
             </motion.div>

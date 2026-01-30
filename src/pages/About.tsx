@@ -1,33 +1,30 @@
 import { motion } from 'framer-motion';
-import { Download, MapPin, Mail, Calendar, Award, Code, Palette, Video, Sparkles } from 'lucide-react';
+import { Download, MapPin, Mail, Calendar, Code, Palette, Video, Sparkles } from 'lucide-react';
 import { CustomCursor } from '@/components/CustomCursor';
 import { Navigation } from '@/components/Navigation';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { Footer } from '@/components/Footer';
-
-const skills = [
-  { category: 'Development', items: ['WordPress', 'PHP', 'JavaScript', 'React', 'TypeScript', 'GSAP', 'HTML/CSS', 'MySQL'] },
-  { category: 'Design', items: ['Figma', 'Photoshop', 'Illustrator', 'InDesign', 'UI/UX', 'Branding'] },
-  { category: 'Video', items: ['Premiere Pro', 'DaVinci Resolve', 'Final Cut Pro', 'Color Grading', 'Sound Design'] },
-  { category: 'Motion', items: ['After Effects', 'Cinema 4D', 'Blender', 'Lottie', 'Animation'] },
-];
-
-const timeline = [
-  { year: '2025', title: 'Founder & Digital Solutions Specialist', company: 'Dadssi Digital', description: 'Launched my professional startup, providing end-to-end digital services, from high-performance web development to advanced visual storytelling.' },
-  { year: '2024', title: 'Full Stack Web Developer', company: 'Youcode (UM6P)', description: 'Earned a Full Stack Diploma, mastering React, Laravel, and Agile methodologies (Scrum). Specialized in building scalable applications with professional tools like Jira and Git.' },
-  { year: '2022', title: 'Motion Designer & Video Editor', company: 'Self Directed', description: 'Self-taught expert in cinematic editing and 3D motion graphics. Mastering Premiere Pro, After Effects, and Blender to create hight-impact visual content.' },
-  { year: '2020', title: 'Graphic Designer', company: 'Self-Directed', description: 'Began my creative journey by mastering the Adobe Suite (Photoshop/Illustrator), focusing on brand identity and professional visual communication.' },
-  { year: '2012', title: 'Business Management Specialist', company: 'Professional Training Institute', description: 'Earned a Specialized Technician Diploma in Business Management, developing a solid foundation in administration, strategy, and organizational efficiency.' },
-];
-
-const stats = [
-  { value: '45+', label: 'Projects Completed' },
-  { value: '30+', label: 'Happy Clients' },
-  { value: '3+', label: 'Years Experience' },
-  { value: '4+', label: 'Skills' },
-];
+import { useTranslation } from 'react-i18next';
 
 const About = () => {
+  const { t } = useTranslation();
+  const skills = t('aboutPage.skills.groups', { returnObjects: true }) as Array<{
+    category: string;
+    items: string[];
+  }>;
+  const timeline = t('aboutPage.timeline.items', { returnObjects: true }) as Array<{
+    year: string;
+    title: string;
+    company: string;
+    description: string;
+  }>;
+  const stats = [
+    { value: '45+', label: t('aboutPage.stats.projects') },
+    { value: '30+', label: t('aboutPage.stats.clients') },
+    { value: '3+', label: t('aboutPage.stats.years') },
+    { value: '4+', label: t('aboutPage.stats.skills') },
+  ];
+
   return (
     <div className="relative min-h-screen overflow-x-hidden">
       <CustomCursor />
@@ -51,7 +48,7 @@ const About = () => {
                   <div className="relative overflow-hidden rounded-3xl border border-border/50">
                     <img
                       src="/dadssi-mohamed-abdelhak.png"
-                      alt="Profile"
+                      alt={t('aboutPage.badge')}
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
@@ -89,28 +86,24 @@ const About = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
                 <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-                  About Me
+                  {t('aboutPage.badge')}
                 </span>
                 <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                  <span className="text-foreground">Creative </span>
-                  <span className="text-gradient">Developer</span>
-                  <span className="text-foreground"> & Designer</span>
+                  <span className="text-foreground">{t('aboutPage.titleLead')} </span>
+                  <span className="text-gradient">{t('aboutPage.titleHighlight')}</span>
+                  <span className="text-foreground"> {t('aboutPage.titleTrail')}</span>
                 </h1>
                 <p className="text-lg text-muted-foreground mb-6">
-                  I'm Dadssi Mohamed Abdelhak a passionate creative professional with over 3 years of professional experience in web development, 
-                  graphic design, video editing, and motion graphics. I believe in the power of combining 
-                  technical expertise with creative vision to deliver exceptional digital experiences.
+                  {t('aboutPage.intro')}
                 </p>
                 <p className="text-muted-foreground mb-8">
-                  Based in the digital realm, I work with clients worldwide to transform their ideas into 
-                  stunning visual realities. Whether it's building a custom website, crafting a brand identity, 
-                  or creating captivating motion content, I bring the same level of dedication and innovation to every project.
+                  {t('aboutPage.body')}
                 </p>
 
                 <div className="flex flex-wrap gap-4 mb-8">
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <MapPin className="w-4 h-4 text-primary" />
-                    <span>Remote Worldwide</span>
+                    <span>{t('aboutPage.meta.location')}</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Mail className="w-4 h-4 text-primary" />
@@ -118,7 +111,7 @@ const About = () => {
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Calendar className="w-4 h-4 text-primary" />
-                    <span>Available for Projects</span>
+                    <span>{t('aboutPage.meta.availability')}</span>
                   </div>
                 </div>
 
@@ -132,7 +125,7 @@ const About = () => {
                   className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-full font-medium hover:glow-cyan transition-shadow"
                 >
                   <Download className="w-5 h-5" />
-                  Download CV
+                  {t('aboutPage.downloadCta')}
                 </motion.a>
 
               </motion.div>
@@ -169,11 +162,11 @@ const About = () => {
             >
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                  <span className="text-foreground">Skills & </span>
-                  <span className="text-gradient">Expertise</span>
+                  <span className="text-foreground">{t('aboutPage.skills.titleLead')} </span>
+                  <span className="text-gradient">{t('aboutPage.skills.titleHighlight')}</span>
                 </h2>
                 <p className="text-muted-foreground max-w-xl mx-auto">
-                  Tools and technologies I use to bring ideas to life
+                  {t('aboutPage.skills.subtitle')}
                 </p>
               </div>
 
@@ -211,11 +204,11 @@ const About = () => {
             >
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                  <span className="text-foreground">My </span>
-                  <span className="text-gradient">Journey</span>
+                  <span className="text-foreground">{t('aboutPage.timeline.titleLead')} </span>
+                  <span className="text-gradient">{t('aboutPage.timeline.titleHighlight')}</span>
                 </h2>
                 <p className="text-muted-foreground max-w-xl mx-auto">
-                  Key milestones in my professional career
+                  {t('aboutPage.timeline.subtitle')}
                 </p>
               </div>
 

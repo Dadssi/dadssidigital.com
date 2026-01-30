@@ -2,14 +2,6 @@ import { motion } from 'framer-motion';
 import { ArrowDown, Code, Palette, Film, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-
-const skills = [
-  { icon: Code, label: 'Web Development', color: 'brand-orange' },
-  { icon: Palette, label: 'Graphic Design', color: 'brand-blue' },
-  { icon: Film, label: 'Video Editing', color: 'brand-coral' },
-  { icon: Sparkles, label: 'Motion Graphics', color: 'brand-purple' },
-];
-
 const letterAnimation = {
   hidden: { opacity: 0, y: 50 },
   visible: (i: number) => ({
@@ -44,6 +36,16 @@ const AnimatedText = ({ text, className }: { text: string; className?: string })
 };
 
 export const HeroSection = () => {
+  const { t } = useTranslation();
+  const skillLabels = t('hero.skills', { returnObjects: true }) as string[];
+  const titleLines = t('hero.titleLines', { returnObjects: true }) as string[];
+  const skills = [
+    { icon: Code, label: skillLabels[0], color: 'brand-orange' },
+    { icon: Palette, label: skillLabels[1], color: 'brand-blue' },
+    { icon: Film, label: skillLabels[2], color: 'brand-coral' },
+    { icon: Sparkles, label: skillLabels[3], color: 'brand-purple' },
+  ];
+
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-24 md:pb-0">
       <div className="max-w-7xl mx-auto w-full">
@@ -58,15 +60,15 @@ export const HeroSection = () => {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/50 bg-card/50 backdrop-blur-sm"
             >
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm text-muted-foreground">Available for freelance work</span>
+              <span className="text-sm text-muted-foreground">{t('hero.badge')}</span>
             </motion.div>
 
             {/* Main Heading */}
             <div className="space-y-4">
               <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-                <AnimatedText text="For Modern" className="block" />
-                <AnimatedText text="Digital" className="block text-gradient" />
-                <AnimatedText text="Experiences" className="block" />
+                <AnimatedText text={titleLines[0] ?? ''} className="block" />
+                <AnimatedText text={titleLines[1] ?? ''} className="block text-gradient" />
+                <AnimatedText text={titleLines[2] ?? ''} className="block" />
               </h1>
               
               <motion.p
@@ -75,8 +77,7 @@ export const HeroSection = () => {
                 transition={{ delay: 0.8, duration: 0.6 }}
                 className="text-lg text-muted-foreground max-w-lg"
               >
-                Crafting immersive digital experiences through code, design, and motion. 
-                Transforming ideas into stunning visual realities.
+                {t('hero.subtitle')}
               </motion.p>
             </div>
 
@@ -93,7 +94,7 @@ export const HeroSection = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <span className="relative z-10">View My Work</span>
+                <span className="relative z-10">{t('hero.primaryCta')}</span>
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_100%]"
                   animate={{ backgroundPosition: ['0%', '100%', '0%'] }}
@@ -107,7 +108,7 @@ export const HeroSection = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                Get In Touch
+                {t('hero.secondaryCta')}
               </motion.a>
               <div className="md:hidden lg:hidden absolute left-1/2 bottom-60 ">
                 {/* Scroll Indicator for Mobile*/}
@@ -122,7 +123,7 @@ export const HeroSection = () => {
                       transition={{ duration: 2, repeat: Infinity }}
                       className="flex flex-col items-center gap-2 text-muted-foreground"
                     >
-                      <span className="text-xs uppercase tracking-widest">Scroll</span>
+                      <span className="text-xs uppercase tracking-widest">{t('hero.scroll')}</span>
                       <ArrowDown size={20} />
                     </motion.div>
                   </motion.div>

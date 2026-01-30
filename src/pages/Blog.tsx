@@ -7,18 +7,12 @@ import { CustomCursor } from '@/components/CustomCursor';
 import { Navigation } from '@/components/Navigation';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { Footer } from '@/components/Footer';
-import { posts } from '@/data/posts';
+import { getLocalizedPost, posts } from '@/data/posts';
+import { useTranslation } from 'react-i18next';
 
 //const categories = ['All', 'Web Dev', 'Design', 'Video', 'Motion', 'Creativity'];
 
-const categories = [
-  { id: 'all', label: 'All' },
-  { id: 'web', label: 'Web Dev' },
-  { id: 'design', label: 'Design' },
-  { id: 'video', label: 'Video' },
-  { id: 'motion', label: 'Motion' },
-  { id: 'creativity', label: 'Creativity' },
-] as const;
+const categoryIds = ['all', 'web', 'design', 'video', 'motion', 'creativity'] as const;
 
 
 const blogPosts = [
@@ -85,24 +79,26 @@ const blogPosts = [
 ];
 
 const Blog = () => {
-  const [activeCategory, setActiveCategory] = useState('All');
+  const { t, i18n } = useTranslation();
+  const [activeCategory, setActiveCategory] = useState('all');
 
+  const localizedPosts = posts.map((post) => getLocalizedPost(post, i18n.language));
   const filteredPosts = activeCategory === 'all'
-    ? posts
-    : posts.filter(p => p.category === activeCategory);
+    ? localizedPosts
+    : localizedPosts.filter(p => p.category === activeCategory);
 
 
-  const featuredPost = posts.find(p => p.featured) ?? posts[0];
+  const featuredPost = localizedPosts.find(p => p.featured) ?? localizedPosts[0];
 
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
       {/* Helmet */}
       <Helmet>
-        <title>Creative Blog for Web, Motion & Design | Dadssi Digital</title>
+        <title>{t('blogPage.seoTitle')}</title>
         <meta
           name="description"
-          content="Articles, tutorials and insights on web development, motion design, video editing and creative workflows."
+          content={t('blogPage.seoDescription')}
         />
         <link rel="canonical" href="https://dadssi-digital.com/blog" />
       </Helmet>
@@ -122,14 +118,14 @@ const Blog = () => {
               className="text-center mb-16"
             >
               <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-                Articles & Insights
+                {t('blogPage.badge')}
               </span>
               <h1 className="text-5xl md:text-7xl font-bold mb-6">
-                <span className="text-foreground">The </span>
-                <span className="text-gradient">Blog</span>
+                <span className="text-foreground">{t('blogPage.titleLead')} </span>
+                <span className="text-gradient">{t('blogPage.titleHighlight')}</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Thoughts, tutorials, and insights on web development, design, video editing, and the creative industry.
+                {t('blogPage.subtitle')}
               </p>
             </motion.div>
 
@@ -140,17 +136,17 @@ const Blog = () => {
               transition={{ delay: 0.2 }}
               className="flex flex-wrap justify-center gap-3 mb-16"
             >
-            {categories.map((cat) => (
+            {categoryIds.map((catId) => (
               <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
+                key={catId}
+                onClick={() => setActiveCategory(catId)}
                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                  activeCategory === cat.id
+                  activeCategory === catId
                     ? 'bg-primary text-primary-foreground glow-cyan'
                     : 'bg-card/50 text-muted-foreground hover:text-foreground border border-border/50 hover:border-primary/30'
                 }`}
               >
-                {cat.label}
+                {t(`blogPage.categories.${catId}`)}
               </button>
             ))}
 
@@ -172,19 +168,21 @@ const Blog = () => {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-medium">
-                      Featured
+                      {t('blogPage.featuredLabel')}
                     </div>
                   </div>
                   <div className="flex flex-col justify-center p-4">
                     <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                      <span className="px-3 py-1 rounded-full bg-primary/10 text-primary">{featuredPost.category}</span>
+                      <span className="px-3 py-1 rounded-full bg-primary/10 text-primary">
+                        {t(`blogCategories.${featuredPost.category}`)}
+                      </span>
                       <span className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
                         {featuredPost.publishedAt}
                       </span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-4 h-4" />
-                        {featuredPost.readTimeMinutes} min
+                        {featuredPost.readTimeMinutes} {t('blogPage.minLabel')}
                       </span>
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors">
@@ -192,7 +190,7 @@ const Blog = () => {
                     </h2>
                     <p className="text-muted-foreground mb-6">{featuredPost.excerpt}</p>
                     <div className="flex items-center gap-2 text-primary font-medium">
-                      Read Article
+                      {t('blogPage.readArticle')}
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
                     </div>
                   </div>
@@ -222,9 +220,11 @@ const Blog = () => {
                       </div>
                       <div className="p-6">
                         <div className="flex items-center gap-3 text-xs text-muted-foreground mb-3">
-                          <span className="px-2 py-1 rounded-full bg-primary/10 text-primary">{post.category}</span>
+                          <span className="px-2 py-1 rounded-full bg-primary/10 text-primary">
+                            {t(`blogCategories.${post.category}`)}
+                          </span>
                           <span>{post.publishedAt}</span>
-                          <span>{post.readTimeMinutes} min</span>
+                          <span>{post.readTimeMinutes} {t('blogPage.minLabel')}</span>
                         </div>
                         <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
                           {post.title}
@@ -253,22 +253,22 @@ const Blog = () => {
               className="mt-20 text-center py-16 px-8 rounded-3xl border border-border/50 bg-card/30 backdrop-blur-sm"
             >
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Stay Updated
+                {t('blogPage.newsletter.title')}
               </h2>
               <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-                Subscribe to get the latest articles, tutorials, and creative insights delivered to your inbox.
+                {t('blogPage.newsletter.subtitle')}
               </p>
               <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
                 <input
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder={t('blogPage.newsletter.placeholder')}
                   className="flex-1 px-6 py-3 rounded-full bg-muted border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50"
                 />
                 <button
                   type="submit"
                   className="px-8 py-3 bg-primary text-primary-foreground rounded-full font-medium hover:glow-cyan transition-shadow"
                 >
-                  Subscribe
+                  {t('blogPage.newsletter.button')}
                 </button>
               </form>
             </motion.div>

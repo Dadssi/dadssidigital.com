@@ -1,5 +1,26 @@
 import type { Post } from '@/types/post';
 
+const resolvePostI18n = (post: Post, language: string) => {
+  if (!language.toLowerCase().startsWith('fr')) return post;
+  const translation = post.i18n?.fr;
+  if (!translation) return post;
+
+  return {
+    ...post,
+    title: translation.title ?? post.title,
+    excerpt: translation.excerpt ?? post.excerpt,
+    content: translation.content ?? post.content,
+    tags: translation.tags ?? post.tags,
+    seo: {
+      ...post.seo,
+      ...translation.seo,
+    },
+  };
+};
+
+export const getLocalizedPost = (post: Post, language: string) =>
+  resolvePostI18n(post, language);
+
 export const posts: Post[] = [
   {
     id: 1,
@@ -17,6 +38,20 @@ export const posts: Post[] = [
       title: 'GSAP + ScrollTrigger: Performant Animations',
       description: 'Techniques to build smooth, performant scroll-triggered animations with GSAP.',
       ogImage: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80',
+    },
+    i18n: {
+      fr: {
+        title: 'Construire des animations performantes avec GSAP et ScrollTrigger',
+        excerpt:
+          "Apprenez a creer des animations declenchees au scroll fluides et performantes, compatibles avec tous les appareils.",
+        content: '# Intro\nVotre contenu ici...',
+        tags: ['GSAP', 'Animation', 'JavaScript'],
+        seo: {
+          title: 'GSAP + ScrollTrigger : animations performantes',
+          description:
+            'Techniques pour construire des animations declenchees au scroll fluides et performantes avec GSAP.',
+        },
+      },
     },
   },
   {
@@ -194,6 +229,175 @@ export const posts: Post[] = [
       ogImage:
         'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80',
     },
+    i18n: {
+      fr: {
+        title: 'Bootstrap vs Tailwind : quel framework CSS apprendre en 2026 ?',
+        excerpt:
+          'Comparaison pratique 2026 entre Bootstrap et Tailwind CSS : performance, workflow, scalabilite et quel choix faire selon vos objectifs.',
+        content: `
+  ## Introduction
+  Choisir entre **Bootstrap** et **Tailwind** en 2026 ne se limite pas a une preference de style. C'est une question de vitesse de livraison, de scalabilite UI et de maintenance a long terme. Les deux frameworks sont matures et fiables, mais ils resolvent les problemes UI de facons tres differentes.
+
+  Ce guide compare **Bootstrap** et **Tailwind CSS** avec un angle pratique : projets reels, contraintes reelles, et ce qui compte le plus en front-end moderne.
+
+
+  ## Qu'est-ce que Bootstrap ?
+  Bootstrap est un **framework CSS base sur des composants**. Il fournit des composants UI predefinis (boutons, formulaires, navbars, modales) et un systeme de grille responsive qui aide a construire des interfaces coherentes rapidement.
+
+  ### Points forts de Bootstrap
+  - Composants prets a l'emploi pour aller vite
+  - Grille responsive et conventions d'espacement predictibles
+  - Ecosysteme enorme de themes/templates
+  - Onboarding facile pour les equipes et les debutants
+
+  ### Quand Bootstrap est le meilleur choix
+  - Landing pages et sites marketing
+  - Outils internes et dashboards
+  - Equipes qui veulent de la coherence par defaut
+  - Projets qui demandent du prototypage rapide
+
+
+  ## Qu'est-ce que Tailwind CSS ?
+  Tailwind est un **framework CSS utility-first**. Au lieu de fournir des composants finis, il fournit des classes utilitaires (espacement, couleur, typo, layout) pour construire des UI sur mesure directement dans le markup.
+
+  ### Points forts de Tailwind CSS
+  - Controle et personnalisation eleves sans ecrire beaucoup de CSS custom
+  - Excellent pour les design systems
+  - Super DX avec React, Vue et les outils modernes
+  - CSS optimise en production (suppression des classes non utilisees)
+
+  ### Quand Tailwind est le meilleur choix
+  - Produits SaaS et apps long terme
+  - UI sur mesure et branding fort
+  - Developpement par composants (React/Next)
+  - Equipes qui veulent des patterns UI scalables
+
+
+  ## Bootstrap vs Tailwind : la difference fondamentale
+  Voici la facon la plus simple de voir la difference :
+
+  - **Bootstrap vous donne un design.**
+  - **Tailwind vous donne les outils pour designer.**
+
+  Bootstrap aide a livrer vite avec un look familier. Tailwind aide a construire un systeme UI unique qui evolue sans se battre avec le framework.
+
+
+  ## Tableau comparatif (decision rapide)
+  | Feature | Bootstrap | Tailwind CSS |
+  |---|---|---|
+  | Courbe d'apprentissage | Facile | Moyenne |
+  | Vitesse pour les prototypes | Tres rapide | Rapide (apres setup) |
+  | Liberte de design | Moyenne | Excellente |
+  | Scalabilite long terme | Moyenne | Elevee |
+  | Optimisation du bundle CSS | Dependant du setup | Excellente (purge) |
+  | Ideal pour | UI standard | Design systems custom |
+
+
+  ## Performance & SEO en 2026
+  La performance impacte l'UX, la conversion et le SEO (Core Web Vitals). Le framework choisi influence la taille du CSS, le cout de rendu et la maintenabilite.
+
+  ### Notes de performance Bootstrap
+  Bootstrap peut etre efficace, mais beaucoup de projets livrent plus de CSS que necessaire, surtout si le bundle complet est importe sans personnalisation.
+
+  **Bonnes pratiques :**
+  - Utiliser un build custom et n'importer que ce qui est utile
+  - Eviter les overrides lourds qui gonflent le CSS
+  - Garder des composants coherents pour limiter les overrides
+
+  ### Notes de performance Tailwind
+  Tailwind genere en general un **CSS production leger** car les classes non utilisees sont supprimees. Cela implique :
+  - Des chargements plus rapides
+  - De meilleurs scores Lighthouse
+  - Des patterns de style plus propres a long terme
+
+
+  ## Developer Experience (DX) & Workflow
+  ### Workflow Bootstrap
+  Bootstrap est parfait quand vous voulez une structure familiere :
+  - Ajoutez des classes -> vous avez un composant fonctionnel
+  - Peu de decisions a prendre
+  - Coherence UI par defaut
+
+  Bootstrap peut ralentir si vous avez besoin d'un design tres specifique, car vous finissez par surcharger les styles existants.
+
+  ### Workflow Tailwind
+  Tailwind est une logique \"build as you go\" :
+  - Composer des utilitaires pour creer des composants
+  - Excellent avec React et les design systems
+  - Demande plus de decisions design au depart
+
+  Une fois votre librairie de composants en place, Tailwind devient tres rapide et previsible.
+
+
+  ## Que faut-il apprendre en 2026 ?
+  Cela depend de votre objectif.
+
+  ### Apprendre Bootstrap en premier si
+  - Vous debutez et voulez des resultats rapides
+  - Vous construisez des sites simples et des landing pages
+  - Vous voulez une UI stable et classique rapidement
+  - Vous travaillez avec des clients qui n'ont pas besoin d'un branding sur mesure
+
+  ### Apprendre Tailwind en premier si
+  - Vous construisez des apps modernes (React/Next/Vue)
+  - Vous voulez un controle total sur l'UI et le branding
+  - Vous cherchez des systemes UI scalables et faciles a maintenir
+  - Vous visez des produits SaaS ou des front-ends complexes
+
+
+  ## Recommandation par profil
+  ### Si vous etes freelance
+  Tailwind donne souvent un avantage competitif : vous livrez un look custom plus vite une fois le workflow en place, sans ecrire beaucoup de CSS.
+
+  ### Si vous rejoignez une equipe / entreprise
+  Bootstrap reste tres present dans les outils internes et environnements corporate. L'apprendre aide a s'integrer vite et a livrer sans tout redesigner.
+
+  ### Si vous voulez monter en niveau en front-end moderne
+  Tailwind se marie naturellement avec :
+  - les librairies de composants
+  - les design tokens
+  - les workflows headless CMS
+  - les architectures React scalables
+
+
+  ## Idees recues
+  ### \"Tailwind rend le HTML moche\"
+  Au debut cela semble charge, mais dans les projets reels vous factorisez les patterns dans des composants reutilisables. L'argument du \"HTML sale\" disparait vite.
+
+  ### \"Les sites Bootstrap se ressemblent tous\"
+  C'est vrai si vous utilisez les defaults. Avec un theming correct, vous pouvez construire des UI uniques, mais cela demande souvent plus d'overrides que Tailwind pour un resultat similaire.
+
+
+  ## FAQ
+  ### Bootstrap vaut-il encore le coup en 2026 ?
+  Oui. Bootstrap reste utile pour livrer vite, avec une UI conventionnelle, surtout dans les outils internes ou l'on privilegie la coherence.
+
+  ### Tailwind CSS est-il meilleur pour les projets React ?
+  Souvent oui, surtout si vous construisez des composants reutilisables et avez besoin de flexibilite design. Tailwind s'integre naturellement aux workflows par composants.
+
+  ### Peut-on utiliser Bootstrap et Tailwind ensemble ?
+  Techniquement oui, mais c'est rarement une bonne idee. Melanger les frameworks peut grossir le CSS et creer des regles incoherentes.
+
+
+  ## Verdict final
+  Si vous cherchez le meilleur investissement long terme pour une UI produit moderne en 2026, **Tailwind CSS est souvent le meilleur choix** — surtout pour les projets React et les design systems scalables.
+
+  Si votre priorite est de livrer vite avec des patterns UI standards, **Bootstrap reste une option fiable et efficace**.
+
+
+  ## Prochaines etapes
+  - Construire la meme mise en page avec Bootstrap et Tailwind
+  - Comparer vitesse, flexibilite et poids du CSS
+  - Choisir selon votre workflow et vos objectifs projet
+  `,
+        tags: ['Tailwind CSS', 'Bootstrap', 'CSS', 'Frontend', 'Web Dev'],
+        seo: {
+          title: 'Bootstrap vs Tailwind : quel framework CSS apprendre en 2026 ?',
+          description:
+            'Bootstrap vs Tailwind CSS en 2026 : performance, workflow, scalabilite et choix selon vos objectifs front-end.',
+        },
+      },
+    }
   }
 
 ];

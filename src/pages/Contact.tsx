@@ -6,6 +6,7 @@ import { Navigation } from '@/components/Navigation';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { Footer } from '@/components/Footer';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'contact@dadssidigital.com', href: 'mailto:hello@portfolio.dev' },
@@ -22,6 +23,7 @@ const socialLinks = [
 
 const Contact = () => {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,8 +34,8 @@ const Contact = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. I'll get back to you soon.",
+      title: t('contactPage.toast.title'),
+      description: t('contactPage.toast.description'),
     });
     setFormData({ name: '', email: '', subject: '', message: '' });
   };
@@ -55,14 +57,14 @@ const Contact = () => {
               className="text-center mb-16"
             >
               <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
-                Get In Touch
+                {t('contactPage.badge')}
               </span>
               <h1 className="text-5xl md:text-7xl font-bold mb-6">
-                <span className="text-foreground">Let's </span>
-                <span className="text-gradient">Connect</span>
+                <span className="text-foreground">{t('contactPage.titleLead')} </span>
+                <span className="text-gradient">{t('contactPage.titleHighlight')}</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Have a project in mind or just want to chat? I'd love to hear from you.
+                {t('contactPage.subtitle')}
               </p>
             </motion.div>
 
@@ -76,50 +78,50 @@ const Contact = () => {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">Name</label>
+                      <label className="block text-sm font-medium text-foreground mb-2">{t('contactPage.form.name')}</label>
                       <input
                         type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         required
                         className="w-full px-6 py-4 rounded-xl bg-card border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
-                        placeholder="Your name"
+                        placeholder={t('contactPage.form.namePlaceholder')}
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                      <label className="block text-sm font-medium text-foreground mb-2">{t('contactPage.form.email')}</label>
                       <input
                         type="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         required
                         className="w-full px-6 py-4 rounded-xl bg-card border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
-                        placeholder="your@email.com"
+                        placeholder={t('contactPage.form.emailPlaceholder')}
                       />
                     </div>
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Subject</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">{t('contactPage.form.subject')}</label>
                     <input
                       type="text"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       required
                       className="w-full px-6 py-4 rounded-xl bg-card border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
-                      placeholder="Project inquiry"
+                      placeholder={t('contactPage.form.subjectPlaceholder')}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">{t('contactPage.form.message')}</label>
                     <textarea
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       required
                       rows={6}
                       className="w-full px-6 py-4 rounded-xl bg-card border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors resize-none"
-                      placeholder="Tell me about your project..."
+                      placeholder={t('contactPage.form.messagePlaceholder')}
                     />
                   </div>
 
@@ -127,13 +129,13 @@ const Contact = () => {
                     type="submit"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-xl font-medium hover:glow-cyan transition-shadow"
-                  >
-                    <Send className="w-5 h-5" />
-                    Send Message
-                  </motion.button>
-                </form>
-              </motion.div>
+                  className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-xl font-medium hover:glow-cyan transition-shadow"
+                >
+                  <Send className="w-5 h-5" />
+                  {t('contactPage.form.submit')}
+                </motion.button>
+              </form>
+            </motion.div>
 
               {/* Contact Info */}
               <motion.div
@@ -157,8 +159,16 @@ const Contact = () => {
                         <item.icon className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <p className="text-sm text-muted-foreground">{item.label}</p>
-                        <p className="text-foreground font-medium">{item.value}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {item.label === 'Email'
+                            ? t('contactPage.info.email')
+                            : item.label === 'Phone'
+                              ? t('contactPage.info.phone')
+                              : t('contactPage.info.location')}
+                        </p>
+                        <p className="text-foreground font-medium">
+                          {item.label === 'Location' ? t('contactPage.info.locationValue') : item.value}
+                        </p>
                       </div>
                     </motion.a>
                   ))}
@@ -166,7 +176,7 @@ const Contact = () => {
 
                 {/* Social Links */}
                 <div className="p-8 rounded-2xl border border-border/50 bg-card/30 backdrop-blur-sm">
-                  <h3 className="text-lg font-semibold text-foreground mb-4">Follow Me</h3>
+                  <h3 className="text-lg font-semibold text-foreground mb-4">{t('contactPage.socialTitle')}</h3>
                   <div className="flex gap-4">
                     {socialLinks.map((social) => (
                       <motion.a
@@ -186,17 +196,18 @@ const Contact = () => {
                 <div className="p-8 rounded-2xl border border-primary/30 bg-primary/5 backdrop-blur-sm">
                   <div className="flex items-center gap-3 mb-3">
                     <span className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-foreground font-medium">Currently Available</span>
+                    <span className="text-foreground font-medium">{t('contactPage.availability.title')}</span>
                   </div>
                   <p className="text-muted-foreground">
-                    I'm open to freelance projects and collaborations. Let's create something amazing together!
+                    {t('contactPage.availability.body')}
                   </p>
                 </div>
 
                 {/* Response Time */}
                 <div className="p-6 rounded-2xl border border-border/50 bg-card/30 backdrop-blur-sm text-center">
                   <p className="text-muted-foreground">
-                    Average response time: <span className="text-primary font-medium">within 24 hours</span>
+                    {t('contactPage.responseTime.label')}{' '}
+                    <span className="text-primary font-medium">{t('contactPage.responseTime.time')}</span>
                   </p>
                 </div>
               </motion.div>

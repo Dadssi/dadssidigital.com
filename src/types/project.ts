@@ -2,6 +2,46 @@
 
 export type ProjectCategory = 'motion' | 'web' | 'graphic' | 'video';
 
+export interface ProjectI18n {
+  title?: string;
+  subtitle?: string;
+  tags?: string[];
+  tools?: string[];
+  liveLabel?: string;
+  snapshot?: {
+    client?: string;
+    industry?: string;
+    projectType?: string;
+    role?: string;
+    deliverables?: string[];
+    duration?: string;
+  };
+  context?: {
+    clientDescription?: string;
+    situation?: string;
+    objective?: string;
+  };
+  challenge?: {
+    overview?: string;
+    points?: string[];
+  };
+  responsibilities?: string[];
+  process?: {
+    title?: string;
+    description?: string;
+    details?: string[];
+  }[];
+  skills?: string[];
+  toolsUsed?: {
+    name?: string;
+    category?: string;
+  }[];
+  result?: {
+    overview?: string;
+    valuePoints?: string[];
+  };
+}
+
 export interface Project {
   /** Core identity */
   id: number;
@@ -90,4 +130,9 @@ export interface Project {
    * Now that you route by slug, keep nextProjectSlug instead of id
    */
   nextProjectSlug?: string;
+
+  /** Optional translations */
+  i18n?: {
+    fr?: ProjectI18n;
+  };
 }

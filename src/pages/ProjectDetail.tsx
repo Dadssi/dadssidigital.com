@@ -17,28 +17,30 @@ import {
   Target,
   ArrowUpRight,
   ChevronRight,
-  ExternalLink,
 } from 'lucide-react';
 
-import { projects } from '@/data/projects';
+import { getLocalizedProject, projects } from '@/data/projects';
 import { Project } from '@/types/project';
-
-const categoryLabels: Record<Project['category'], { label: string; color: string }> = {
-  motion: { label: 'Motion Graphics', color: 'bg-brand-orange' },
-  web: { label: 'Web Development', color: 'bg-brand-blue' },
-  graphic: { label: 'Graphic Design', color: 'bg-brand-coral' },
-  video: { label: 'Video Editing', color: 'bg-brand-purple' },
-};
+import { useTranslation } from 'react-i18next';
 
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { t, i18n } = useTranslation();
 
-  const project = projects.find((p) => p.slug === slug);
+  const projectBase = projects.find((p) => p.slug === slug);
+  const project = projectBase ? getLocalizedProject(projectBase, i18n.language) : null;
+
+  const categoryLabels: Record<Project['category'], { label: string; color: string }> = {
+    motion: { label: t('projectCategories.motion'), color: 'bg-brand-orange' },
+    web: { label: t('projectCategories.web'), color: 'bg-brand-blue' },
+    graphic: { label: t('projectCategories.graphic'), color: 'bg-brand-coral' },
+    video: { label: t('projectCategories.video'), color: 'bg-brand-purple' },
+  };
 
   if (!project) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-muted-foreground">Project not found.</p>
+        <p className="text-muted-foreground">{t('projectDetail.notFound')}</p>
       </div>
     );
   }
@@ -61,7 +63,7 @@ const ProjectDetail = () => {
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Projects
+            {t('projectDetail.backToProjects')}
           </Link>
         </div>
 
@@ -91,9 +93,9 @@ const ProjectDetail = () => {
                         bg-card/60 border border-border/60 backdrop-blur-sm
                         hover:border-primary/50 transition-all duration-300
                         text-sm font-medium"
-            >
-              <ArrowUpRight className="w-4 h-4 text-primary" />
-              <span>{project.liveLabel ?? 'View Project'}</span>
+              >
+            <ArrowUpRight className="w-4 h-4 text-primary" />
+              <span>{project.liveLabel ?? t('projectDetail.viewProject')}</span>
             </motion.a>
           )}
 
@@ -139,15 +141,15 @@ const ProjectDetail = () => {
         {/* SNAPSHOT */}
         <section className="max-w-7xl mx-auto px-6 mb-24">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <SnapshotItem icon={<Building2 />} label="Client" value={project.snapshot.client} />
-            <SnapshotItem icon={<Briefcase />} label="Industry" value={project.snapshot.industry} />
-            <SnapshotItem icon={<Package />} label="Project Type" value={project.snapshot.projectType} />
-            <SnapshotItem icon={<User />} label="Role" value={project.snapshot.role} />
+            <SnapshotItem icon={<Building2 />} label={t('projectDetail.snapshot.client')} value={project.snapshot.client} />
+            <SnapshotItem icon={<Briefcase />} label={t('projectDetail.snapshot.industry')} value={project.snapshot.industry} />
+            <SnapshotItem icon={<Package />} label={t('projectDetail.snapshot.projectType')} value={project.snapshot.projectType} />
+            <SnapshotItem icon={<User />} label={t('projectDetail.snapshot.role')} value={project.snapshot.role} />
           </div>
         </section>
 
         {/* CONTEXT */}
-        <Section title="Context & Objective">
+        <Section title={t('projectDetail.sections.context')}>
           <p>{project.context.clientDescription}</p>
           <p>{project.context.situation}</p>
           <div className="border-l-4 border-primary pl-6">
@@ -157,7 +159,7 @@ const ProjectDetail = () => {
         </Section>
 
         {/* CHALLENGE */}
-        <Section title="The Challenge">
+        <Section title={t('projectDetail.sections.challenge')}>
           <p>{project.challenge.overview}</p>
           <ul className="mt-6 space-y-3">
             {project.challenge.points.map((p, i) => (
@@ -170,7 +172,7 @@ const ProjectDetail = () => {
         </Section>
 
         {/* PROCESS */}
-        <Section title="Process">
+        <Section title={t('projectDetail.sections.process')}>
           <div className="grid md:grid-cols-3 gap-6">
             {project.process.map((step, i) => (
               <div key={i} className="border rounded-xl p-6">
@@ -190,7 +192,7 @@ const ProjectDetail = () => {
         </Section>
 
         {/* RESULT */}
-        <Section title="Result">
+        <Section title={t('projectDetail.sections.result')}>
           <p>{project.result.overview}</p>
           <ul className="mt-6 space-y-3">
             {project.result.valuePoints.map((p, i) => (
@@ -209,9 +211,9 @@ const ProjectDetail = () => {
               to={`/projects/${project.nextProjectSlug}`}
               className="block border rounded-2xl p-8 hover:bg-muted"
             >
-              <p className="text-sm text-muted-foreground mb-2">Next Project</p>
+              <p className="text-sm text-muted-foreground mb-2">{t('projectDetail.nextProject')}</p>
               <h3 className="text-2xl font-bold flex items-center gap-2">
-                Discover Next
+                {t('projectDetail.discoverNext')}
                 <ArrowRight className="w-5 h-5" />
               </h3>
             </Link>
@@ -224,7 +226,7 @@ const ProjectDetail = () => {
             to="/contact"
             className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full"
           >
-            Start a Conversation
+            {t('projectDetail.cta')}
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </section>

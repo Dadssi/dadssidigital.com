@@ -1,28 +1,397 @@
 {
   "nav": {
-    "Home": "Accueil",
-    "Services": "Services",
-    "Projects": {
-    "titlePart1": "Projets",
-    "titlePart2": "Sélectionnés"
-    },
-    "About": "à propos",
-    "Blog": "Blog",
-    "Contact": "Discutons"
+    "home": "Accueil",
+    "services": "Services",
+    "projects": "Projets",
+    "about": "À propos",
+    "blog": "Blog",
+    "contact": "Contact",
+    "language": "Langue",
+    "cta": "Discutons",
+    "whatsappMessage": "Bonjour Dadssi! J'aimerais discuter.",
+    "toggleMenu": "Ouvrir le menu"
   },
   "hero": {
-    "title": "Développeur Créatif & Motion Designer",
-    "subtitle": "Je conçois des expériences digitales qui convertissent, engagent et inspirent."
+    "badge": "Disponible pour des missions freelance",
+    "titleLines": ["Pour des", "Expériences", "Digitales modernes"],
+    "subtitle": "Je crée des expériences digitales immersives à travers le code, le design et le motion. Je transforme les idées en réalité visuelle impactante.",
+    "primaryCta": "Voir mes projets",
+    "secondaryCta": "Me contacter",
+    "scroll": "Défiler",
+    "skills": ["Développement web", "Design graphique", "Montage vidéo", "Motion design"]
   },
-  "projects": {
+  "servicesSection": {
+    "badge": "Ce que je fais",
+    "title": "Services & Expertise",
+    "subtitle": "Des solutions digitales complètes pour donner vie à votre vision. De la conception à l'exécution, je vise l'excellence à chaque projet.",
+    "learnMore": "En savoir plus",
+    "items": {
+      "web": {
+        "title": "Développement web",
+        "description": "Création de sites et applications web rapides, modernes et performants avec les meilleures pratiques.",
+        "tags": ["React", "WordPress", "PHP", "Laravel"]
+      },
+      "graphic": {
+        "title": "Design graphique",
+        "description": "Identités visuelles, logos et supports marketing qui capturent l'essence de votre marque.",
+        "tags": ["Branding", "UI/UX", "Print", "Digital"]
+      },
+      "video": {
+        "title": "Montage vidéo",
+        "description": "Services de montage vidéo professionnels pour publicités, réseaux sociaux et productions cinématographiques.",
+        "tags": ["Premiere Pro", "DaVinci", "Étalonnage", "VFX"]
+      },
+      "motion": {
+        "title": "Motion design",
+        "description": "Animations captivantes, motion design et effets visuels pour donner vie à vos idées.",
+        "tags": ["After Effects", "Animation 3D", "Blender", "SVG"]
+      }
+    }
+  },
+  "projectsSection": {
     "badge": "Portfolio",
-    "title": "Projets Sélectionnés",
     "titlePart1": "Projets",
     "titlePart2": "Sélectionnés",
-    "cta": "Voir Tous Les Projets"
+    "cta": "Voir tous les projets"
   },
-  "blog": {
-    "title": "Le Blog",
-    "subtitle": "Articles et idées sur le web, le motion et la création digitale"
+  "aboutSection": {
+    "badge": "À propos",
+    "titleLead": "Développeur",
+    "titleHighlight": "Créatif",
+    "titleTrail": "et Designer",
+    "intro": "Je suis un créateur digital passionné avec plus de 5 ans d'expérience en développement web, design graphique, montage vidéo et motion design. Je crois au pouvoir de la technologie associée à la créativité pour créer des expériences digitales impactantes.",
+    "body": "Mon approche privilégie un code propre, des visuels soignés et des animations fluides. Que ce soit pour un site complexe ou une vidéo cinématographique, j'apporte le même niveau d'exigence et d'attention aux détails.",
+    "stats": {
+      "years": "Années d'expérience",
+      "clients": "Clients satisfaits",
+      "projects": "Projets réalisés",
+      "yearsShort": "Ans exp.",
+      "projectsShort": "Projets"
+    },
+    "toolsTitle": "Outils & Technologies",
+    "cta": "Télécharger le CV"
+  },
+  "contactSection": {
+    "badge": "Contactez-moi",
+    "titleLead": "Créons quelque chose",
+    "titleHighlight": "d'incroyable",
+    "description": "Vous avez un projet en tête ? Discutons de la meilleure façon de le réaliser. Je suis toujours partant pour collaborer sur des idées innovantes.",
+    "info": {
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "location": "Localisation",
+      "locationValue": "Midelt, Maroc"
+    },
+    "form": {
+      "name": "Nom",
+      "email": "E-mail",
+      "subject": "Sujet",
+      "message": "Message",
+      "namePlaceholder": "Jean Dupont",
+      "emailPlaceholder": "jean@exemple.com",
+      "subjectPlaceholder": "Demande de projet",
+      "messagePlaceholder": "Parlez-moi de votre projet...",
+      "submit": "Envoyer le message",
+      "success": "✅ Votre message a été envoyé avec succès. Je vous réponds rapidement."
+    }
+  },
+  "footer": {
+    "description": "Je crée des expériences digitales qui inspirent, engagent et convertissent. Construisons quelque chose d'exceptionnel ensemble.",
+    "newsletterPlaceholder": "Entrez votre e-mail",
+    "newsletterButton": "S'abonner",
+    "sections": {
+      "navigation": "Navigation",
+      "services": "Services",
+      "connect": "Réseaux"
+    },
+    "copyright": "Tous droits réservés."
+  },
+  "servicesPage": {
+    "badge": "Ce que je propose",
+    "titleLead": "Mes",
+    "titleHighlight": "Services",
+    "subtitle": "Des solutions digitales complètes pour donner vie à votre vision avec créativité et excellence technique.",
+    "serviceCta": "Démarrer",
+    "items": {
+      "web": {
+        "title": "Développement web",
+        "description": "Création d'applications web modernes, responsives et performantes avec des technologies de pointe.",
+        "features": [
+          "Développement WordPress sur mesure",
+          "Applications React & Next.js",
+          "Solutions e-commerce",
+          "Développement et intégration d'API",
+          "Optimisation des performances",
+          "Mise en place SEO"
+        ]
+      },
+      "graphic": {
+        "title": "Design graphique",
+        "description": "Identités visuelles et designs impactants pour communiquer efficacement votre message.",
+        "features": [
+          "Identité de marque",
+          "Création de logo",
+          "Supports marketing",
+          "Visuels réseaux sociaux",
+          "Design print",
+          "Design UI/UX"
+        ]
+      },
+      "video": {
+        "title": "Montage vidéo",
+        "description": "Montage vidéo professionnel pour donner vie à vos histoires avec une qualité cinématographique.",
+        "features": [
+          "Montage vidéo commercial",
+          "Contenu YouTube",
+          "Étalonnage",
+          "Sound design",
+          "Suivi de mouvement",
+          "Montage multi-cam"
+        ]
+      },
+      "motion": {
+        "title": "Motion design",
+        "description": "Animations dynamiques et motion design pour capter l'attention et sublimer votre contenu.",
+        "features": [
+          "Logos animés",
+          "Vidéos explicatives",
+          "Séquences titre",
+          "Animation 3D",
+          "Effets visuels",
+          "Typographie cinétique"
+        ]
+      }
+    },
+    "process": {
+      "titleLead": "Mon",
+      "titleHighlight": "Processus",
+      "subtitle": "Une approche structurée pour livrer des résultats exceptionnels",
+      "steps": [
+        { "step": "01", "title": "Découverte", "description": "Comprendre vos objectifs, votre audience et vos besoins" },
+        { "step": "02", "title": "Stratégie", "description": "Définir la feuille de route et le périmètre du projet" },
+        { "step": "03", "title": "Design", "description": "Concevoir les concepts visuels et prototypes" },
+        { "step": "04", "title": "Développement", "description": "Construire et affiner le produit final" },
+        { "step": "05", "title": "Lancement", "description": "Mettre en ligne et vérifier le bon fonctionnement" }
+      ]
+    },
+    "cta": {
+      "title": "Prêt à démarrer votre projet ?",
+      "description": "Discutons de la façon dont je peux donner vie à vos idées.",
+      "button": "Me contacter"
+    }
+  },
+  "projectsPage": {
+    "badge": "Portfolio",
+    "titleLead": "Projets",
+    "titleHighlight": "Phares",
+    "subtitle": "Une sélection de mes meilleurs projets en développement web, design, montage vidéo et motion design.",
+    "categories": {
+      "all": "Tous les projets",
+      "web": "Web",
+      "graphic": "Design",
+      "video": "Vidéo",
+      "motion": "Motion"
+    },
+    "cta": {
+      "prompt": "Envie de collaborer ?",
+      "button": "Démarrer un projet"
+    }
+  },
+  "aboutPage": {
+    "badge": "À propos de moi",
+    "titleLead": "Développeur",
+    "titleHighlight": "Créatif",
+    "titleTrail": "et Designer",
+    "intro": "Je suis Dadssi Mohamed Abdelhak, un professionnel créatif passionné avec plus de 3 ans d'expérience en développement web, design graphique, montage vidéo et motion design. Je crois au pouvoir de l'expertise technique combinée à une vision créative pour offrir des expériences digitales exceptionnelles.",
+    "body": "En travaillant à distance avec des clients du monde entier, je transforme leurs idées en réalités visuelles. Que ce soit pour un site sur mesure, une identité de marque ou un contenu motion captivant, j'apporte la même rigueur et la même innovation à chaque projet.",
+    "meta": {
+      "location": "À distance dans le monde entier",
+      "availability": "Disponible pour des projets"
+    },
+    "downloadCta": "Télécharger le CV",
+    "stats": {
+      "projects": "Projets réalisés",
+      "clients": "Clients satisfaits",
+      "years": "Années d'expérience",
+      "skills": "Compétences"
+    },
+    "skills": {
+      "titleLead": "Compétences &",
+      "titleHighlight": "Expertise",
+      "subtitle": "Outils et technologies que j'utilise pour donner vie aux idées",
+      "groups": [
+        {
+          "category": "Développement",
+          "items": ["WordPress", "PHP", "JavaScript", "React", "TypeScript", "GSAP", "HTML/CSS", "MySQL"]
+        },
+        {
+          "category": "Design",
+          "items": ["Figma", "Photoshop", "Illustrator", "InDesign", "UI/UX", "Branding"]
+        },
+        {
+          "category": "Vidéo",
+          "items": ["Premiere Pro", "DaVinci Resolve", "Final Cut Pro", "Étalonnage", "Sound design"]
+        },
+        {
+          "category": "Motion",
+          "items": ["After Effects", "Cinema 4D", "Blender", "Lottie", "Animation"]
+        }
+      ]
+    },
+    "timeline": {
+      "titleLead": "Mon",
+      "titleHighlight": "Parcours",
+      "subtitle": "Moments clés de mon parcours professionnel",
+      "items": [
+        {
+          "year": "2025",
+          "title": "Fondateur et spécialiste en solutions digitales",
+          "company": "Dadssi Digital",
+          "description": "Lancement de mon agence professionnelle avec des services digitaux complets, du développement web hautes performances au storytelling visuel avancé."
+        },
+        {
+          "year": "2024",
+          "title": "Développeur web full stack",
+          "company": "Youcode (UM6P)",
+          "description": "Obtention d'un diplôme Full Stack, maîtrise de React, Laravel et des méthodes Agile (Scrum). Spécialisation dans la création d'applications évolutives avec des outils professionnels comme Jira et Git."
+        },
+        {
+          "year": "2022",
+          "title": "Motion designer et monteur vidéo",
+          "company": "Autodidacte",
+          "description": "Autodidacte en montage cinématographique et motion 3D. Maîtrise de Premiere Pro, After Effects et Blender pour créer des contenus visuels impactants."
+        },
+        {
+          "year": "2020",
+          "title": "Designer graphique",
+          "company": "Autodidacte",
+          "description": "Début de mon parcours créatif avec la suite Adobe (Photoshop/Illustrator), focus sur l'identité de marque et la communication visuelle professionnelle."
+        },
+        {
+          "year": "2012",
+          "title": "Spécialiste en gestion d'entreprise",
+          "company": "Institut de formation professionnelle",
+          "description": "Obtention d'un diplôme de technicien spécialisé en gestion d'entreprise, base solide en administration, stratégie et efficacité organisationnelle."
+        }
+      ]
+    }
+  },
+  "contactPage": {
+    "badge": "Contactez-moi",
+    "titleLead": "Connectons",
+    "titleHighlight": "nous",
+    "subtitle": "Vous avez un projet ou envie d'échanger ? Je serai ravi d'en discuter.",
+    "form": {
+      "name": "Nom",
+      "email": "E-mail",
+      "subject": "Sujet",
+      "message": "Message",
+      "namePlaceholder": "Votre nom",
+      "emailPlaceholder": "vous@email.com",
+      "subjectPlaceholder": "Demande de projet",
+      "messagePlaceholder": "Parlez-moi de votre projet...",
+      "submit": "Envoyer le message"
+    },
+    "toast": {
+      "title": "Message envoyé !",
+      "description": "Merci pour votre message. Je vous réponds rapidement."
+    },
+    "info": {
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "location": "Localisation",
+      "locationValue": "À distance partout"
+    },
+    "socialTitle": "Suivez-moi",
+    "availability": {
+      "title": "Disponible actuellement",
+      "body": "Je suis ouvert aux projets freelance et collaborations. Créons quelque chose d'incroyable !"
+    },
+    "responseTime": {
+      "label": "Temps de réponse moyen :",
+      "time": "sous 24 heures"
+    }
+  },
+  "blogPage": {
+    "seoTitle": "Blog créatif web, motion & design | Dadssi Digital",
+    "seoDescription": "Articles, tutoriels et idées sur le développement web, le motion design, le montage vidéo et les workflows créatifs.",
+    "badge": "Articles & idées",
+    "titleLead": "Le",
+    "titleHighlight": "Blog",
+    "subtitle": "Réflexions, tutoriels et conseils sur le développement web, le design, le montage vidéo et l'industrie créative.",
+    "categories": {
+      "all": "Tous",
+      "web": "Web",
+      "design": "Design",
+      "video": "Vidéo",
+      "motion": "Motion",
+      "creativity": "Créativité"
+    },
+    "featuredLabel": "À la une",
+    "readArticle": "Lire l'article",
+    "minLabel": "min",
+    "newsletter": {
+      "title": "Restez informé",
+      "subtitle": "Abonnez-vous pour recevoir les derniers articles, tutoriels et idées créatives.",
+      "placeholder": "Entrez votre e-mail",
+      "button": "S'abonner"
+    }
+  },
+  "blogPost": {
+    "notFoundTitle": "Article introuvable",
+    "notFoundBack": "Retour au blog",
+    "backToBlog": "Retour au blog",
+    "readTime": "min de lecture",
+    "authorTitle": "Développeur créatif",
+    "shareLabel": "Partager cet article",
+    "cta": {
+      "title": "Vous avez aimé cet article ?",
+      "subtitle": "Abonnez-vous pour recevoir plus d'articles, tutoriels et idées créatives.",
+      "placeholder": "Entrez votre e-mail",
+      "button": "S'abonner"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "subtitle": "Oups ! Page introuvable",
+    "cta": "Retour à l'accueil"
+  },
+  "projectDetail": {
+    "notFound": "Projet introuvable.",
+    "backToProjects": "Retour aux projets",
+    "viewProject": "Voir le projet",
+    "snapshot": {
+      "client": "Client",
+      "industry": "Secteur",
+      "projectType": "Type de projet",
+      "role": "Rôle"
+    },
+    "sections": {
+      "context": "Contexte & Objectif",
+      "challenge": "Le défi",
+      "process": "Processus",
+      "result": "Résultat"
+    },
+    "nextProject": "Projet suivant",
+    "discoverNext": "Découvrir le suivant",
+    "cta": "Démarrer une conversation"
+  },
+  "projectGallery": {
+    "selectImage": "Sélectionner l'image {{index}}",
+    "thumbnailAlt": "Miniature {{index}} de {{title}}"
+  },
+  "projectCategories": {
+    "motion": "Motion design",
+    "web": "Développement web",
+    "graphic": "Design graphique",
+    "video": "Montage vidéo"
+  },
+  "blogCategories": {
+    "all": "Tous",
+    "web": "Web",
+    "design": "Design",
+    "video": "Vidéo",
+    "motion": "Motion",
+    "creativity": "Créativité"
   }
 }

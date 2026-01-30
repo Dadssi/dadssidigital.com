@@ -5,22 +5,22 @@ import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import ReactCountryFlag from 'react-country-flag';
 
-const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Services', path: '/services' },
-  { name: 'Projects', path: '/projects' },
-  { name: 'About', path: '/about' },
-  { name: 'Blog', path: '/blog' },
-  { name: 'Contact', path: '/contact' },
-];
-
-const WHATSAPP_URL =
-  'https://wa.me/212661884396?text=Hello%20Dadssi%20!%20I%20would%20like%20to%20talk.';
-
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
+
+  const navLinks = [
+    { name: t('nav.home'), path: '/' },
+    { name: t('nav.services'), path: '/services' },
+    { name: t('nav.projects'), path: '/projects' },
+    { name: t('nav.about'), path: '/about' },
+    { name: t('nav.blog'), path: '/blog' },
+    { name: t('nav.contact'), path: '/contact' },
+  ];
+
+  const whatsappMessage = encodeURIComponent(t('nav.whatsappMessage'));
+  const whatsappUrl = `https://wa.me/212661884396?text=${whatsappMessage}`;
 
   const toggleLanguage = () => {
     i18n.changeLanguage(i18n.language === 'en' ? 'fr' : 'en');
@@ -82,7 +82,7 @@ export const Navigation = () => {
             className="flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full
                        bg-card/50 border border-border/50 backdrop-blur-sm
                        hover:border-primary/50 transition-all duration-300"
-            aria-label="Change language"
+            aria-label={t('nav.language')}
             type="button"
           >
             <ReactCountryFlag
@@ -100,12 +100,12 @@ export const Navigation = () => {
           {/* CTA Button */}
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <a
-              href={WHATSAPP_URL}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-2.5 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:glow-cyan transition-shadow whitespace-nowrap"
             >
-              Let's Talk
+              {t('nav.cta')}
             </a>
           </motion.div>
         </div>
@@ -114,7 +114,7 @@ export const Navigation = () => {
         <button
           onClick={() => setIsOpen((v) => !v)}
           className="md:hidden text-foreground p-2"
-          aria-label="Toggle menu"
+          aria-label={t('nav.toggleMenu')}
           type="button"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -141,10 +141,10 @@ export const Navigation = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.05 }}
-                aria-label="Change language"
+                aria-label={t('nav.language')}
               >
                 <span className="text-sm font-medium text-foreground">
-                  Language
+                  {t('nav.language')}
                 </span>
                 <span className="flex items-center gap-2">
                   <ReactCountryFlag
@@ -187,13 +187,13 @@ export const Navigation = () => {
                 transition={{ delay: 0.4 }}
               >
                 <a
-                  href={WHATSAPP_URL}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
                   className="inline-flex items-center justify-center w-full mt-2 px-6 py-3 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:glow-cyan transition-shadow"
                 >
-                  Let's Talk
+                  {t('nav.cta')}
                 </a>
               </motion.div>
             </div>

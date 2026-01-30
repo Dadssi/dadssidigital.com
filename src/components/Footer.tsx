@@ -3,38 +3,38 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Heart } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-
-const footerLinks = [
-  {
-    title: 'Navigation',
-    links: [
-      { name: 'Home', path: '/' },
-      { name: 'Services', path: '/services' },
-      { name: 'Projects', path: '/projects' },
-      { name: 'About', path: '/about' },
-    ],
-  },
-  {
-    title: 'Services',
-    links: [
-      { name: 'Web Development', path: '/services#web' },
-      { name: 'Graphic Design', path: '/services#design' },
-      { name: 'Video Editing', path: '/services#video' },
-      { name: 'Motion Graphics', path: '/services#motion' },
-    ],
-  },
-  {
-    title: 'Connect',
-    links: [
-      { name: 'LinkedIn', path: 'https://www.linkedin.com/in/dadssi-mohamed-abdelhak-2bb5b01aa?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app' },
-      { name: 'Instagram', path: 'https://www.instagram.com/dadssi.digital?igsh=MTRtbDJheWpkM2x0Mw%3D%3D&utm_source=qr' },
-      { name: 'Tiktok', path: 'https://www.tiktok.com/@dadssi.digital?_r=1&_t=ZS-93F90cuPQ0d' },
-      { name: 'GitHub', path: 'https://github.com/Dadssi' },
-    ],
-  },
-];
-
 export const Footer = () => {
+  const { t } = useTranslation();
+  const footerLinks = [
+    {
+      title: t('footer.sections.navigation'),
+      links: [
+        { name: t('nav.home'), path: '/' },
+        { name: t('nav.services'), path: '/services' },
+        { name: t('nav.projects'), path: '/projects' },
+        { name: t('nav.about'), path: '/about' },
+      ],
+    },
+    {
+      title: t('footer.sections.services'),
+      links: [
+        { name: t('projectCategories.web'), path: '/services#web' },
+        { name: t('projectCategories.graphic'), path: '/services#design' },
+        { name: t('projectCategories.video'), path: '/services#video' },
+        { name: t('projectCategories.motion'), path: '/services#motion' },
+      ],
+    },
+    {
+      title: t('footer.sections.connect'),
+      links: [
+        { name: 'LinkedIn', path: 'https://www.linkedin.com/in/dadssi-mohamed-abdelhak-2bb5b01aa?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app' },
+        { name: 'Instagram', path: 'https://www.instagram.com/dadssi.digital?igsh=MTRtbDJheWpkM2x0Mw%3D%3D&utm_source=qr' },
+        { name: 'Tiktok', path: 'https://www.tiktok.com/@dadssi.digital?_r=1&_t=ZS-93F90cuPQ0d' },
+        { name: 'GitHub', path: 'https://github.com/Dadssi' },
+      ],
+    },
+  ];
+
   return (
     <footer className="relative py-20 px-6 border-t border-border/50">
       <div className="max-w-7xl mx-auto">
@@ -48,15 +48,14 @@ export const Footer = () => {
             </Link>
             
             <p className="text-muted-foreground max-w-sm mb-6">
-              Crafting digital experiences that inspire, engage, and convert. 
-              Let's build something extraordinary together.
+              {t('footer.description')}
             </p>
 
             {/* Newsletter */}
             <div className="flex gap-2">
               <input
                 type="email"
-                placeholder="Enter your email"
+                placeholder={t('footer.newsletterPlaceholder')}
                 className="flex-1 px-4 py-2.5 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none text-sm"
               />
               <motion.button
@@ -64,7 +63,7 @@ export const Footer = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                Subscribe
+                {t('footer.newsletterButton')}
               </motion.button>
             </div>
           </div>
@@ -94,7 +93,7 @@ export const Footer = () => {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-border/50">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} <span className="text-gradient">DadssiDigital.</span> All rights reserved.
+            © {new Date().getFullYear()} <span className="text-gradient">DadssiDigital.</span> {t('footer.copyright')}
           </p>
         </div>
       </div>

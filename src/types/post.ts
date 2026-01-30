@@ -1,5 +1,18 @@
 export type PostCategory = 'web' | 'design' | 'video' | 'motion' | 'creativity';
 
+export interface PostI18n {
+  title?: string;
+  excerpt?: string;
+  content?: string;
+  tags?: string[];
+  seo?: {
+    title?: string;
+    description?: string;
+    canonical?: string;
+    ogImage?: string;
+  };
+}
+
 export interface Post {
   id: number;
   slug: string;
@@ -26,5 +39,10 @@ export interface Post {
     description?: string;
     canonical?: string;
     ogImage?: string;
+  };
+
+  // Optional translations
+  i18n?: {
+    fr?: PostI18n;
   };
 }

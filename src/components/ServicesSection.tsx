@@ -4,39 +4,28 @@ import { useRef } from 'react';
 import { Code, Palette, Film, Sparkles, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-
-const services = [
-  {
-    icon: Code,
-    title: 'Web Development',
-    description: 'Building responsive, performant websites and web applications with modern technologies and best practices.',
-    color: 'neon-cyan',
-    tags: ['React', 'WordPress', 'PHP', 'Laravel'],
-  },
-  {
-    icon: Palette,
-    title: 'Graphic Design',
-    description: 'Creating stunning visual identities, logos, and marketing materials that capture your brand essence.',
-    color: 'neon-purple',
-    tags: ['Branding', 'UI/UX', 'Print', 'Digital'],
-  },
-  {
-    icon: Film,
-    title: 'Video Editing',
-    description: 'Professional video editing services for commercials, social media content, and cinematic productions.',
-    color: 'neon-pink',
-    tags: ['Premiere Pro', 'DaVinci', 'Color Grading', 'VFX'],
-  },
-  {
-    icon: Sparkles,
-    title: 'Motion Graphics',
-    description: 'Bringing ideas to life with captivating animations, motion design, and visual effects.',
-    color: 'neon-green',
-    tags: ['After Effects', '3D Animation', 'Blender', 'SVG'],
-  },
+const serviceConfigs = [
+  { key: 'web', icon: Code, color: 'neon-cyan' },
+  { key: 'graphic', icon: Palette, color: 'neon-purple' },
+  { key: 'video', icon: Film, color: 'neon-pink' },
+  { key: 'motion', icon: Sparkles, color: 'neon-green' },
 ];
 
-const ServiceCard = ({ service, index }: { service: typeof services[0]; index: number }) => {
+const ServiceCard = ({
+  service,
+  index,
+  learnMoreLabel,
+}: {
+  service: {
+    icon: typeof Code;
+    title: string;
+    description: string;
+    color: string;
+    tags: string[];
+  };
+  index: number;
+  learnMoreLabel: string;
+}) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -107,7 +96,7 @@ const ServiceCard = ({ service, index }: { service: typeof services[0]; index: n
             style={{ color: `hsl(var(--${service.color}))` }}
             whileHover={{ x: 5 }}
           >
-            Learn More
+            {learnMoreLabel}
             <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
           </motion.a>
         </div>
@@ -119,6 +108,12 @@ const ServiceCard = ({ service, index }: { service: typeof services[0]; index: n
 export const ServicesSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useTranslation();
+  const serviceContent = t('servicesSection.items', { returnObjects: true }) as Record<
+    string,
+    { title: string; description: string; tags: string[] }
+  >;
+  const [titleLead, titleHighlight] = t('servicesSection.title').split('&');
 
   return (
     <section className="relative py-32 px-6" id="services">
@@ -137,24 +132,38 @@ export const ServicesSection = () => {
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ delay: 0.2 }}
           >
-            What I Do
+            {t('servicesSection.badge')}
           </motion.span>
           
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Services & <span className="text-gradient">Expertise</span>
+            {titleLead?.trim()}{' '}
+            <span className="text-gradient">{titleHighlight?.trim()}</span>
           </h2>
           
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive digital solutions tailored to bring your vision to life.
-            From concept to execution, I deliver excellence in every project.
+            {t('servicesSection.subtitle')}
           </p>
         </motion.div>
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 gap-6">
-          {services.map((service, index) => (
-            <ServiceCard key={service.title} service={service} index={index} />
-          ))}
+          {serviceConfigs.map((service, index) => {
+            const content = serviceContent[service.key];
+            return (
+              <ServiceCard
+                key={service.key}
+                service={{
+                  icon: service.icon,
+                  color: service.color,
+                  title: content?.title ?? '',
+                  description: content?.description ?? '',
+                  tags: content?.tags ?? [],
+                }}
+                index={index}
+                learnMoreLabel={t('servicesSection.learnMore')}
+              />
+            );
+          })}
         </div>
       </div>
     </section>
