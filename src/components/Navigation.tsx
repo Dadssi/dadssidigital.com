@@ -4,6 +4,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import ReactCountryFlag from 'react-country-flag';
+import ReactGA from "react-ga4";
+
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -103,6 +105,13 @@ export const Navigation = () => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                ReactGA.event({
+                  category: "Engagement",
+                  action: "click Whatsap",
+                  label: "Header CTA"
+                });
+              }}
               className="px-6 py-2.5 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:glow-cyan transition-shadow whitespace-nowrap"
             >
               {t('nav.cta')}

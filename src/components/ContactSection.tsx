@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { ArrowRight, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
+import ReactGA from "react-ga4";
 
 
 
@@ -103,6 +104,13 @@ export const ContactSection = () => {
                   key={link.name}
                   href={link.url}
                   target="_blank"
+                  onClick={() => {
+                    ReactGA.event({
+                      category: "Engagement",
+                      action: "Click Social Link",
+                      label: link.name
+                    });
+                  }}
                   className="px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:border-transparent transition-all"
                   style={{
                     '--hover-bg': `hsl(var(--${link.color}) / 0.1)`,
@@ -197,13 +205,20 @@ export const ContactSection = () => {
                 {/* Optionnel: redirect après envoi */}
                 {/* <input type="hidden" name="_redirect" value="https://dadssidigital.com/thank-you" /> */}
                 <input
-  type="hidden"
-  name="_redirect"
-  value="https://dadssidigital.com/contact?success=true"
-/>
+                  type="hidden"
+                  name="_redirect"
+                  value="https://dadssidigital.com/contact?success=true"
+                />
 
                 <motion.button
                   type="submit"
+                  onClick={() => {
+                    ReactGA.event({
+                      category: "Contact",
+                      action: "Submit Form",
+                      label: "Contact Page"
+                    });
+                  }}
                   className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-medium flex items-center justify-center gap-2 group"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}

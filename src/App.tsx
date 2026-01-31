@@ -12,6 +12,7 @@ import Blog from "./pages/Blog";
 import BlogPost from './pages/BlogPost';
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import { Analytics } from "@/analytics/Analytics.tsx";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +22,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+      <Analytics />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<Services />} />

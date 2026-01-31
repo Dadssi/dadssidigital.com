@@ -5,6 +5,7 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { ProjectGallery } from '@/components/ProjectGallery';
+import ReactGA from "react-ga4";
 
 import {
   ArrowLeft,
@@ -87,6 +88,13 @@ const ProjectDetail = () => {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                ReactGA.event({
+                  category: "Portfolio",
+                  action: "View Live Project",
+                  label: project.slug
+                });
+              }}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full
