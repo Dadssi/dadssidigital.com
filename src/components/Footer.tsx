@@ -92,6 +92,9 @@ export const Footer = () => {
 
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-border/50">
+          <p className="text-xs text-muted-foreground max-w-xl text-center md:text-left">
+            {t("footer.analyticsNotice")}
+          </p>
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} <span className="text-gradient">DadssiDigital.</span> {t('footer.copyright')}
           </p>

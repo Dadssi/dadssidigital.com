@@ -96,6 +96,7 @@
     }
   },
   "footer": {
+    "analyticsNotice": "Ce site utilise des outils d’analyse pour améliorer l’expérience utilisateur.",
     "description": "Je crée des expériences digitales qui inspirent, engagent et convertissent. Construisons quelque chose d'exceptionnel ensemble.",
     "newsletterPlaceholder": "Entrez votre e-mail",
     "newsletterButton": "S'abonner",

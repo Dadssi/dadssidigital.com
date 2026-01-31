@@ -96,6 +96,7 @@
     }
   },
   "footer": {
+    "analyticsNotice": "This website uses analytics tools to improve user experience.",
     "description": "Crafting digital experiences that inspire, engage, and convert. Let's build something extraordinary together.",
     "newsletterPlaceholder": "Enter your email",
     "newsletterButton": "Subscribe",
