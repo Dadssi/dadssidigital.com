@@ -12,7 +12,6 @@ import { useTranslation } from 'react-i18next';
 
 const formatDate = (iso: string, locale: string) => {
   try {
-    // Example output: "Dec 5, 2024"
     return new Date(iso).toLocaleDateString(locale, {
       year: 'numeric',
       month: 'short',
@@ -23,24 +22,24 @@ const formatDate = (iso: string, locale: string) => {
   }
 };
 
-// Basic Markdown-ish to HTML (your current approach, cleaned a bit)
-const renderContentToHtml = (content: string) => {
-  return content
-    .trim()
-    .replace(/```(\w+)?\n([\s\S]*?)```/g, (_match, _lang, code) => {
-      const escaped = code
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-      return `<pre class="bg-muted rounded-lg p-4 overflow-x-auto my-4"><code class="text-sm text-foreground">${escaped}</code></pre>`;
-    })
-    .replace(/### (.*)/g, '<h3 class="text-xl font-semibold text-foreground mt-6 mb-3">$1</h3>')
-    .replace(/## (.*)/g, '<h2 class="text-2xl font-bold text-foreground mt-8 mb-4">$1</h2>')
-    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>')
-    .replace(/`([^`]+)`/g, '<code class="bg-muted px-2 py-1 rounded text-primary text-sm">$1</code>')
-    .replace(/^- (.*)$/gm, '<li class="ml-4 list-disc">$1</li>')
-    .replace(/\n\n+/g, '</p><p class="mb-4">')
-    .replace(/\n/g, '<br />');
+/**
+ * ✅ Very small HTML sanitizer.
+ * Since posts are authored by YOU (not user-generated), this is enough to avoid accidental scripts.
+ * If you ever allow user-generated HTML, use DOMPurify instead.
+ */
+const sanitizeHtml = (html: string) => {
+  // Remove script/style tags entirely
+  let out = html.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
+  out = out.replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '');
+
+  // Remove inline event handlers like onclick=, onmouseover= etc.
+  out = out.replace(/\son\w+="[^"]*"/gi, '');
+  out = out.replace(/\son\w+='[^']*'/gi, '');
+
+  // Remove javascript: links
+  out = out.replace(/href\s*=\s*["']\s*javascript:[^"']*["']/gi, 'href="#"');
+
+  return out.trim();
 };
 
 const BlogPost = () => {
@@ -60,7 +59,6 @@ const BlogPost = () => {
         <CustomCursor />
         <AnimatedBackground />
         <Navigation />
-        {/* Helmet */}
         <Helmet>
           <title>{t('blogPost.notFoundTitle')}</title>
         </Helmet>
@@ -78,13 +76,11 @@ const BlogPost = () => {
     );
   }
 
-  const shareUrl =
-    typeof window !== 'undefined'
-      ? window.location.href
-      : '';
-
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(post.title);
+
+  const html = sanitizeHtml(post.content);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
@@ -125,7 +121,6 @@ const BlogPost = () => {
                 {post.title}
               </h1>
 
-              {/* Meta Info */}
               <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground mb-8">
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-primary" />
@@ -137,7 +132,6 @@ const BlogPost = () => {
                 </div>
               </div>
 
-              {/* Author (static, keep your UI) */}
               <div className="flex items-center gap-4 p-4 rounded-xl bg-card/30 border border-border/50">
                 <img
                   src="/dadssi-mohamed-abdelhak.png"
@@ -167,22 +161,22 @@ const BlogPost = () => {
               </div>
             </motion.div>
 
-            {/* Content */}
+            {/* Content (HTML) */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               className="mb-12"
             >
-              <div className="prose prose-lg prose-invert max-w-none">
-                <div className="bg-card/30 backdrop-blur-sm rounded-2xl border border-border/50 p-8 md:p-12">
-                  <div
-                    className="text-muted-foreground leading-relaxed space-y-6"
-                    dangerouslySetInnerHTML={{
-                      __html: `<p class="mb-4">${renderContentToHtml(post.content)}</p>`,
-                    }}
-                  />
-                </div>
+              <div className="bg-card/30 backdrop-blur-sm rounded-2xl border border-border/50 p-8 md:p-12">
+                <div
+                  className="
+                    blog-html
+                    text-muted-foreground
+                    leading-relaxed
+                  "
+                  dangerouslySetInnerHTML={{ __html: html }}
+                />
               </div>
             </motion.div>
 
