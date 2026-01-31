@@ -91,7 +91,7 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Section */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-border/50">
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 border-t border-border/50">
           <p className="text-xs text-muted-foreground max-w-xl text-center md:text-left">
             {t("footer.analyticsNotice")}
           </p>
