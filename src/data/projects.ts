@@ -95,7 +95,7 @@ export const projects: Project[] = [
     subtitle: 'Transforming complex digital concepts into a clear, engaging motion story.',
     category: 'motion',
 
-    thumbnail: '/projects/all-keys-branding/thumbnail.png',
+    thumbnail: '/projects/all-keys-branding/thumbnail.webp',
 
     tags: ['Motion Design', 'Branding'],
     tools: ['After Effects', 'Illustrator'],
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     heroMedia: {
       type: 'video',
       src: '/projects/all-keys-branding/hero.mp4',
-      poster: '/projects/all-keys-branding/thumbnail.png',
+      poster: '/projects/all-keys-branding/thumbnail.webp',
     },
 
     // ✅ optional (si tu as un lien Behance / YouTube / Drive etc)
@@ -199,17 +199,17 @@ export const projects: Project[] = [
     subtitle: 'A print-ready evacuation plan designed for real-world emergency use.',
     category: 'graphic',
 
-    thumbnail: '/projects/hse-evacuation-plan/thumbnail.png',
+    thumbnail: '/projects/hse-evacuation-plan/thumbnail.webp',
 
     // ✅ Gallery / slider mode (e-commerce style)
     heroMedia: {
       type: 'slider',
-      src: '/projects/hse-evacuation-plan/hero.png',
+      src: '/projects/hse-evacuation-plan/hero.webp',
       images: [
-        '/projects/hse-evacuation-plan/hero.png',
-        '/projects/hse-evacuation-plan/hero2.png',
-        '/projects/hse-evacuation-plan/hero2 copy.png',
-        '/projects/hse-evacuation-plan/hero2 copy 2.png',
+        '/projects/hse-evacuation-plan/hero.webp',
+        '/projects/hse-evacuation-plan/hero2.webp',
+        '/projects/hse-evacuation-plan/hero2 copy.webp',
+        '/projects/hse-evacuation-plan/hero2 copy 2.webp',
         // Ajoute ici tes autres images
         // '/projects/hse-evacuation-plan/2.png',
         // '/projects/hse-evacuation-plan/3.png',
@@ -358,17 +358,17 @@ export const projects: Project[] = [
     subtitle: 'Translating AI concepts into a print-ready, industrial labeling system for real-world production.',
     category: 'graphic',
 
-    thumbnail: '/projects/afrikote/hero.png',
+    thumbnail: '/projects/afrikote/hero.webp',
 
     heroMedia: {
       type: 'slider',
-      src: '/projects/afrikote/hero.png',
+      src: '/projects/afrikote/hero.webp',
       images: [
-        '/projects/afrikote/white-bucket-3d.jpg',
-        '/projects/afrikote/red-bucket-3d.jpg',
-        '/projects/afrikote/red-bucket-flat.png',
-        '/projects/afrikote/white-bucket-flat.png',
-        '/projects/afrikote/gabaret.png',
+        '/projects/afrikote/white-bucket-3d.webp',
+        '/projects/afrikote/red-bucket-3d.webp',
+        '/projects/afrikote/red-bucket-flat.webp',
+        '/projects/afrikote/white-bucket-flat.webp',
+        '/projects/afrikote/gabaret.webp',
         
       ],
     },

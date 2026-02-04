@@ -38,6 +38,8 @@ const ProjectCard = ({
             src={project.thumbnail}
             alt={project.title}
             className="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
             animate={{ scale: isHovered ? 1.1 : 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           />

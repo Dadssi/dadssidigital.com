@@ -38,6 +38,7 @@ export function ProjectGallery({
           alt={active.alt || title}
           className="w-full h-full object-contain"
           loading="eager"
+          decoding="async"
         />
       </div>
 
@@ -65,6 +66,7 @@ export function ProjectGallery({
                 alt={img.alt || t('projectGallery.thumbnailAlt', { title, index: idx + 1 })}
                 className="w-full h-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
             </button>
           );
