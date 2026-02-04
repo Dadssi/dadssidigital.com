@@ -24,11 +24,6 @@ const App = () => {
   const [enableAnalytics, setEnableAnalytics] = useState(false);
 
   useEffect(() => {
-    const w = window as Window & {
-      requestIdleCallback?: (cb: IdleRequestCallback) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
     let enabled = false;
     const enable = () => {
       if (enabled) return;
@@ -38,7 +33,7 @@ const App = () => {
     };
 
     const onUserInteraction = () => enable();
-    const events = ["pointerdown", "keydown", "touchstart", "scroll"];
+    const events = ["pointerdown", "keydown", "touchstart"];
     const addListeners = () => {
       events.forEach((event) =>
         window.addEventListener(event, onUserInteraction, { passive: true })
@@ -51,33 +46,8 @@ const App = () => {
     };
 
     addListeners();
-
-    const idle =
-      w.requestIdleCallback ??
-      ((cb: IdleRequestCallback) => window.setTimeout(cb, 3500));
-    const cancel = w.cancelIdleCallback ?? ((id: number) => window.clearTimeout(id));
-
-    const onLoad = () => {
-      const id = idle(enable);
-      // Ensure we don't hang forever on background tabs.
-      const fallback = window.setTimeout(enable, 6000);
-      cleanup = () => {
-        cancel(id);
-        window.clearTimeout(fallback);
-      };
-    };
-
-    let cleanup: (() => void) | null = null;
-    if (document.readyState === "complete") {
-      onLoad();
-    } else {
-      window.addEventListener("load", onLoad, { once: true });
-    }
-
     return () => {
       removeListeners();
-      if (cleanup) cleanup();
-      window.removeEventListener("load", onLoad);
     };
   }, []);
 
