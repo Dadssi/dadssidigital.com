@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Code, Palette, Film, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useEffect, useState } from 'react';
 
 const letterAnimation = {
   hidden: { opacity: 0, y: 50 },
@@ -15,28 +16,59 @@ const letterAnimation = {
   }),
 };
 
-const AnimatedText = ({ text, className }: { text: string; className?: string }) => {
+const AnimatedText = ({
+  text,
+  className,
+  animate,
+}: {
+  text: string;
+  className?: string;
+  animate: boolean;
+}) => {
   return (
     <span className={className}>
-      {text.split('').map((char, i) => (
-        <motion.span
-          key={i}
-          custom={i}
-          variants={letterAnimation}
-          initial="hidden"
-          animate="visible"
-          className="inline-block"
-          style={{ whiteSpace: char === ' ' ? 'pre' : 'normal' }}
-        >
-          {char}
-        </motion.span>
-      ))}
+      {text.split('').map((char, i) =>
+        animate ? (
+          <motion.span
+            key={i}
+            custom={i}
+            variants={letterAnimation}
+            initial="hidden"
+            animate="visible"
+            className="inline-block"
+            style={{ whiteSpace: char === ' ' ? 'pre' : 'normal' }}
+          >
+            {char}
+          </motion.span>
+        ) : (
+          <span
+            key={i}
+            className="inline-block"
+            style={{ whiteSpace: char === ' ' ? 'pre' : 'normal' }}
+          >
+            {char}
+          </span>
+        )
+      )}
     </span>
   );
 };
 
 export const HeroSection = () => {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
+  const [enableAnimations, setEnableAnimations] = useState(false);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const idle =
+      window.requestIdleCallback ??
+      ((cb: IdleRequestCallback) => window.setTimeout(cb, 1500));
+    const cancel =
+      window.cancelIdleCallback ?? ((id: number) => window.clearTimeout(id));
+    const id = idle(() => setEnableAnimations(true));
+    return () => cancel(id);
+  }, [reduceMotion]);
   const skillLabels = t('hero.skills', { returnObjects: true }) as string[];
   const titleLines = t('hero.titleLines', { returnObjects: true }) as string[];
   const skills = [
@@ -54,8 +86,8 @@ export const HeroSection = () => {
           <div className="space-y-8">
             {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={enableAnimations ? { opacity: 0, y: 20 } : false}
+              animate={enableAnimations ? { opacity: 1, y: 0 } : undefined}
               transition={{ delay: 0.2, duration: 0.6 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/50 bg-card/50 backdrop-blur-sm"
             >
@@ -66,25 +98,32 @@ export const HeroSection = () => {
             {/* Main Heading */}
             <div className="space-y-4">
               <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-                <AnimatedText text={titleLines[0] ?? ''} className="block" />
-                <AnimatedText text={titleLines[1] ?? ''} className="block text-gradient" />
-                <AnimatedText text={titleLines[2] ?? ''} className="block" />
+                <AnimatedText
+                  text={titleLines[0] ?? ''}
+                  className="block"
+                  animate={enableAnimations}
+                />
+                <AnimatedText
+                  text={titleLines[1] ?? ''}
+                  className="block text-gradient"
+                  animate={enableAnimations}
+                />
+                <AnimatedText
+                  text={titleLines[2] ?? ''}
+                  className="block"
+                  animate={enableAnimations}
+                />
               </h1>
               
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="text-lg text-muted-foreground max-w-lg"
-              >
+              <p className="text-lg text-muted-foreground max-w-lg">
                 {t('hero.subtitle')}
-              </motion.p>
+              </p>
             </div>
 
             {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={enableAnimations ? { opacity: 0, y: 20 } : false}
+              animate={enableAnimations ? { opacity: 1, y: 0 } : undefined}
               transition={{ delay: 1, duration: 0.6 }}
               className="flex flex-wrap gap-4"
             >
@@ -113,8 +152,8 @@ export const HeroSection = () => {
               <div className="md:hidden lg:hidden absolute left-1/2 bottom-60 ">
                 {/* Scroll Indicator for Mobile*/}
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={enableAnimations ? { opacity: 0, y: 20 } : false}
+                    animate={enableAnimations ? { opacity: 1, y: 0 } : undefined}
                     transition={{ delay: 1.5 }}
                     className="absolute bottom-10 left-1/2 -translate-x-1/2"
                   >
@@ -132,16 +171,16 @@ export const HeroSection = () => {
 
             {/* Skills Pills */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={enableAnimations ? { opacity: 0 } : false}
+              animate={enableAnimations ? { opacity: 1 } : undefined}
               transition={{ delay: 1.2, duration: 0.6 }}
               className="flex flex-wrap gap-3 pt-4"
             >
               {skills.map((skill, index) => (
                 <motion.div
                   key={skill.label}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={enableAnimations ? { opacity: 0, scale: 0.8 } : false}
+                  animate={enableAnimations ? { opacity: 1, scale: 1 } : undefined}
                   transition={{ delay: 1.4 + index * 0.1 }}
                   whileHover={{ scale: 1.1, y: -5 }}
                   className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 cursor-pointer group"
@@ -161,8 +200,8 @@ export const HeroSection = () => {
 
           {/* Right Content - Animated Visual */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={enableAnimations ? { opacity: 0, scale: 0.8 } : false}
+            animate={enableAnimations ? { opacity: 1, scale: 1 } : undefined}
             transition={{ delay: 0.5, duration: 0.8 }}
             className="relative hidden lg:block"
           >
