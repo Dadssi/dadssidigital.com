@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import ReactCountryFlag from 'react-country-flag';
 import ReactGA from "react-ga4";
 
 
@@ -87,11 +86,14 @@ export const Navigation = () => {
             aria-label={t('nav.language')}
             type="button"
           >
-            <ReactCountryFlag
-            className="rounded-full"
-              svg
-              countryCode={isEnglish ? 'GB' : 'FR'}
-              style={{ width: '1.25em', height: '1.25em' }}
+            <img
+              className="rounded-full"
+              src={isEnglish ? '/flags/gb.svg' : '/flags/fr.svg'}
+              alt={isEnglish ? 'English' : 'Français'}
+              width={20}
+              height={20}
+              loading="lazy"
+              decoding="async"
             />
             {/* Show EN/FR only on large screens to avoid layout break */}
             <span className="hidden lg:inline text-sm font-medium text-muted-foreground">
@@ -156,10 +158,14 @@ export const Navigation = () => {
                   {t('nav.language')}
                 </span>
                 <span className="flex items-center gap-2">
-                  <ReactCountryFlag
-                    svg
-                    countryCode={isEnglish ? 'GB' : 'FR'}
-                    style={{ width: '1.25em', height: '1.25em' }}
+                  <img
+                    className="rounded-full"
+                    src={isEnglish ? '/flags/gb.svg' : '/flags/fr.svg'}
+                    alt={isEnglish ? 'English' : 'Français'}
+                    width={20}
+                    height={20}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="text-sm font-medium text-muted-foreground">
                     {isEnglish ? 'EN' : 'FR'}
