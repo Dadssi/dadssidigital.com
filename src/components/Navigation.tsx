@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import ReactGA from "react-ga4";
+import { sendEvent } from "@/analytics/ga";
 
 
 export const Navigation = () => {
@@ -108,7 +108,7 @@ export const Navigation = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
-                ReactGA.event({
+                sendEvent({
                   category: "Engagement",
                   action: "click Whatsap",
                   label: "Header CTA"

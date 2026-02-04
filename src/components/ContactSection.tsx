@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { ArrowRight, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
-import ReactGA from "react-ga4";
+import { sendEvent } from "@/analytics/ga";
 
 
 
@@ -105,7 +105,7 @@ export const ContactSection = () => {
                   href={link.url}
                   target="_blank"
                   onClick={() => {
-                    ReactGA.event({
+                    sendEvent({
                       category: "Engagement",
                       action: "Click Social Link",
                       label: link.name
@@ -213,7 +213,7 @@ export const ContactSection = () => {
                 <motion.button
                   type="submit"
                   onClick={() => {
-                    ReactGA.event({
+                    sendEvent({
                       category: "Contact",
                       action: "Submit Form",
                       label: "Contact Page"

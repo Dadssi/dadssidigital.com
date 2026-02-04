@@ -5,7 +5,7 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { ProjectGallery } from '@/components/ProjectGallery';
-import ReactGA from "react-ga4";
+import { sendEvent } from "@/analytics/ga";
 
 import {
   ArrowLeft,
@@ -89,7 +89,7 @@ const ProjectDetail = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
-                ReactGA.event({
+                sendEvent({
                   category: "Portfolio",
                   action: "View Live Project",
                   label: project.slug
