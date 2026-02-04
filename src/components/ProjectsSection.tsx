@@ -36,6 +36,8 @@ const ProjectCard = ({
           {/* Image */}
           <motion.img
             src={project.thumbnail}
+            srcSet={project.thumbnailSrcSet}
+            sizes={project.thumbnailSizes}
             alt={project.title}
             className="w-full h-full object-cover"
             loading="lazy"

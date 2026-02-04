@@ -52,6 +52,8 @@ export interface Project {
 
   /** Preview image for Projects grid */
   thumbnail: string;
+  thumbnailSrcSet?: string;
+  thumbnailSizes?: string;
 
   /** Main media shown in project detail */
   heroMedia: {

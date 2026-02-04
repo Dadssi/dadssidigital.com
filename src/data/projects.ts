@@ -200,6 +200,9 @@ export const projects: Project[] = [
     category: 'graphic',
 
     thumbnail: '/projects/hse-evacuation-plan/thumbnail.webp',
+    thumbnailSrcSet:
+      '/projects/hse-evacuation-plan/thumbnail-675.webp 675w, /projects/hse-evacuation-plan/thumbnail.webp 849w',
+    thumbnailSizes: '(min-width: 1280px) 675px, (min-width: 768px) 50vw, 90vw',
 
     // ✅ Gallery / slider mode (e-commerce style)
     heroMedia: {
